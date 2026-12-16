@@ -898,6 +898,7 @@ function EventsPortfolio() {
     { slug: 'finance-summit-abu-dhabi-2026', name: 'International Finance Summit 2026', loc: 'Abu Dhabi • 2026', region: 'Conferences', img: '/events/finance-summit-2026-card.webp', featured: true },
     { slug: 'fifa-club-world-cup', name: 'FIFA Club World Cup', loc: 'Abu Dhabi, UAE • 2022', region: 'Sports', img: '/events/fifa-club-world-cup.webp' },
     { slug: 'ufc-uae', name: 'UFC Events in UAE', loc: 'Yas Island, Abu Dhabi • 2020-2026', region: 'Sports', img: '/events/ufc-uae.webp' },
+    { slug: 'ufc-333', name: 'UFC 333: Volkanovski vs. Evloev', loc: 'Etihad Arena, Abu Dhabi • 24 Oct 2026', region: 'Sports', img: '/events/ufc-333.webp' },
     { slug: 'nba-abu-dhabi-games', name: 'NBA Abu Dhabi Games', loc: 'Etihad Arena • 2022, 2023, 2024, 2025', region: 'Sports', img: '/events/nba-abu-dhabi-games.webp' },
     { slug: 'euroleague-final-four-2025', name: 'EuroLeague Final Four 2025', loc: 'Etihad Arena, Abu Dhabi • 23-25 May 2025', region: 'Sports', img: '/events/euroleague-final-four-2025.webp' },
     { slug: 'euroleague-supercup-2026', name: 'EuroLeague SuperCup 2026', loc: 'Etihad Arena, Abu Dhabi • 18-19 Sep 2026', region: 'Sports', img: '/events/euroleague-supercup-2026.webp' },
@@ -910,6 +911,8 @@ function EventsPortfolio() {
     { slug: 'coldplay-world-tour', name: 'Coldplay World Tour', loc: 'Zayed Sports City, Abu Dhabi • 2024', region: 'Concerts', img: '/events/coldplay-world-tour.webp' },
     { slug: 'saadiyat-nights', name: 'Saadiyat Nights', loc: 'Saadiyat Island, Abu Dhabi • 2024, 2025', region: 'Concerts', img: '/events/saadiyat-nights.webp' },
     { slug: 'ya-salam-after-race-concert', name: 'Ya Salam After Race Concert', loc: 'Yas Island, Abu Dhabi • 2019-2024', region: 'Concerts', img: '/events/ya-salam-after-race-concert.webp' },
+    { slug: 'iifa-awards', name: 'IIFA Awards', loc: 'Yas Island, Abu Dhabi • 2022, 2023, 2024', region: 'Concerts', img: '/events/iifa-awards.webp' },
+    { slug: 'eid-al-fitr-concert-2023', name: 'Eid Al Fitr Concert', loc: 'Al Ain, UAE • 2023', region: 'Concerts', img: '/events/eid-al-fitr-concert-2023.webp' },
     // Both editions share one case-study page; the -48th/-49th URLs only redirect to it.
     { slug: 'uae-national-day-48th', href: '/event-it/uae-national-day', name: 'UAE National Day: 48th Edition', loc: 'Zayed Sports City, UAE • Dec 2019', region: 'National', img: '/events/uae-national-day-48th.webp' },
     { slug: 'uae-national-day-49th', href: '/event-it/uae-national-day', name: 'UAE National Day: 49th Edition', loc: 'Al Jubail Mangrove Park, Abu Dhabi • Dec 2020', region: 'National', img: '/events/uae-national-day-49th.webp' },
