@@ -410,7 +410,22 @@ export default function ServicePageTemplate({ data, related, breadcrumb, spokeGr
             className="mt-8 space-y-5"
             style={{ color: T_BODY, fontSize: '1.0625rem', lineHeight: 1.75 }}
           >
-            {overview?.map((p, i) => <p key={i}>{p}</p>)}
+            {/* An { h } item is a sub-heading inside the overview (opt-in; plain
+                strings render as paragraphs exactly as before). */}
+            {overview?.map((p, i) =>
+              p && typeof p === 'object' && p.h ? (
+                <h3
+                  key={i}
+                  id={headingId(p.h)}
+                  className="pt-4"
+                  style={{ color: T_NAV, fontSize: '1.3rem', fontWeight: 700, lineHeight: 1.3 }}
+                >
+                  {p.h}
+                </h3>
+              ) : (
+                <p key={i}>{renderInline(p)}</p>
+              )
+            )}
           </div>
         </div>
       </section>

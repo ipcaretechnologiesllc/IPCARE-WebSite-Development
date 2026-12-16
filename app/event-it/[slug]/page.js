@@ -26,10 +26,13 @@ export async function generateMetadata(props) {
   // that has no matching entry in the events portfolio array.
   const event = (events || []).find((e) => e.slug === params.slug)
   const BASE = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.ipcare.ae'
-  const imgSrc = event?.img
-    ? event.img.startsWith('http')
-      ? event.img
-      : `${BASE}${event.img}`
+  // A subpage may set its own 1200x630 JPEG share image (ogImage); LinkedIn and some
+  // chat apps don't reliably preview WebP, and the declared size must be the real one.
+  const ogPath = sub.ogImage || event?.img
+  const imgSrc = ogPath
+    ? ogPath.startsWith('http')
+      ? ogPath
+      : `${BASE}${ogPath}`
     : `${BASE}/opengraph-image.png`
   const ogImages = [{ url: imgSrc, width: 1200, height: 630, alt: `${sub.h1}, Event IT by IP Care` }]
 
@@ -133,7 +136,8 @@ export default async function EventSubPage(props) {
     author: ORG_REF,
     publisher: ORG_REF,
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${BASE}/event-it/${params.slug}` },
-    about: {
+    // An anonymised (NDA) case study gets no Event node: it would publish a name and dates.
+    ...(event.anonymised ? {} : { about: {
       '@type': 'Event',
       name: event.name,
       startDate: event.startDate,
@@ -152,7 +156,7 @@ export default async function EventSubPage(props) {
       image: imgSrc,
       description: event.tech,
       ...rightsHolderField,
-    },
+    } }),
   } : null
 
   return (

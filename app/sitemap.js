@@ -48,16 +48,21 @@ function parseKbDate(str) {
 }
 
 // Static lastmod dates for hub/category pages (real deploy/refresh dates, not build time).
+// Event case-study pages whose content was written after the event ended.
+const EVENT_PAGE_DATES = {
+  'finance-summit-abu-dhabi-2026': '2026-12-16',
+}
+
 const HUB_DATES = {
-  '/':                                     '2026-10-12',
+  '/':                                     '2026-12-16',
   '/about':                                '2026-09-24',
   '/services':                             '2026-09-23',
   '/portfolio':                            '2026-07-05',
-  '/case-studies':                         '2026-10-26',
+  '/case-studies':                         '2026-12-16',
   '/products':                             '2026-07-23',
   '/rental':                               '2026-10-12',  // Abu Dhabi/Dubai computer rental section
-  '/event-it':                             '2026-10-07',
-  '/event-it/portfolio':                   '2026-10-26',
+  '/event-it':                             '2026-12-16',
+  '/event-it/portfolio':                   '2026-12-16',
   '/cybersecurity-advisory':               '2026-11-15',  // FAQ and managed-services links added
   '/cybersecurity-advisory/knowledge-base':'2026-10-12',  // Harmony SASE guide added
   '/blog':                                 '2026-10-08',
@@ -310,7 +315,7 @@ export default async function sitemap() {
   // 2026-09-29 floor for service sub-pages (event-wifi, temporary-data-centres, event-cctv).
   for (const slug of getAllEventSubSlugs() || []) {
     // event end dates predate the pages' last content edits (links/schema 2026-09-29; UFC and SuperCup rewrites 2026-10-07)
-    const lastMod = [eventEndDateMap[slug], '2026-09-29'].filter(Boolean).sort().pop()
+    const lastMod = [eventEndDateMap[slug], EVENT_PAGE_DATES[slug], '2026-09-29'].filter(Boolean).sort().pop()
     entries.push({ url: `${BASE}/event-it/${slug}`, lastModified: lastMod, changeFrequency: 'monthly', priority: P_DETAIL })
   }
 

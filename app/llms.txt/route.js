@@ -75,7 +75,8 @@ IP Care Technologies provides end-to-end IT services for organizations of all si
 - [Delivery Portfolio](${BASE}/portfolio): Enterprise facility, ELV and infrastructure delivery proof
 - [Case Studies Index](${BASE}/case-studies): All case studies in one place, across delivery, events and cybersecurity
 - [Session Hijacking Incident Response Case Study](${BASE}/services/cybersecurity/incident-response/case-study-session-theft): How infostealer malware stole a live browser session and bypassed both password and MFA, and how IP Care investigated, rebuilt and hardened the endpoint
-- [Event IT Portfolio](${BASE}/event-it/portfolio): Case studies from major events (FIFA, NBA, UFC, EuroLeague)
+- [Event IT Portfolio](${BASE}/event-it/portfolio): Case studies from major events (FIFA, NBA, UFC, EuroLeague, international finance summit)
+- [International Finance Summit Case Study](${BASE}/event-it/finance-summit-abu-dhabi-2026): Event network and Fortinet security platform for a major international finance summit in Abu Dhabi, 2026, on a temporary event campus (anonymised)
 - [Rental Categories](${BASE}/rental): Laptops, tablets, networking, CCTV, servers and bundle packages
 - [Careers](${BASE}/careers): Open roles at IP Care Technologies
 

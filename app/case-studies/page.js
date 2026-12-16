@@ -85,6 +85,20 @@ function buildEntries() {
       }]
     : []
 
+  // Anonymised under the client NDA: never name the event here.
+  const financeSummit = getEventSubpage('finance-summit-abu-dhabi-2026')
+  if (financeSummit) {
+    events.push({
+      href: '/event-it/finance-summit-abu-dhabi-2026',
+      title: 'International Finance Summit 2026',
+      summary:
+        'Multi-line SD-WAN on a FortiGate HA pair, a redundant 25G core, WiFi 7 and a Fortinet security platform on a temporary event campus for a major international finance summit.',
+      tag: 'Event IT',
+      meta: 'Abu Dhabi · 2026',
+      group: 'Major events',
+    })
+  }
+
   const ufc333 = getEventSubpage('ufc-333')
   if (ufc333) {
     events.push({
