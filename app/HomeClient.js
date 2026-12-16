@@ -895,7 +895,7 @@ function RentalTeaser() {
 /* ---------------- Events Portfolio ---------------- */
 function EventsPortfolio() {
   const events = [
-    { slug: 'finance-summit-abu-dhabi-2026', name: 'International Finance Summit 2026', loc: 'Abu Dhabi • 2026', region: 'Conferences', img: '/events/finance-summit-2026-card.webp', featured: true },
+    { slug: 'finance-summit-abu-dhabi-2026', name: 'International Finance Summit 2026', loc: 'Abu Dhabi • 2026', region: 'Conferences', img: '/events/finance-summit-2026-card.webp' },
     { slug: 'fifa-club-world-cup', name: 'FIFA Club World Cup', loc: 'Abu Dhabi, UAE • 2022', region: 'Sports', img: '/events/fifa-club-world-cup.webp' },
     { slug: 'ufc-uae', name: 'UFC Events in UAE', loc: 'Yas Island, Abu Dhabi • 2020-2026', region: 'Sports', img: '/events/ufc-uae.webp' },
     { slug: 'ufc-333', name: 'UFC 333: Volkanovski vs. Evloev', loc: 'Etihad Arena, Abu Dhabi • 24 Oct 2026', region: 'Sports', img: '/events/ufc-333.webp' },
@@ -941,7 +941,7 @@ function EventsPortfolio() {
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pb-4">
           {filtered.map((ev, i) => (
-            <Link key={ev.slug} href={ev.href || `/event-it/${ev.slug}`} data-category={categoryFor(ev.region)} className={`group relative rounded-xl overflow-hidden aspect-[3/4] block${ev.featured ? ' ring-2 ring-[#E87722] shadow-[0_0_28px_rgba(232,119,34,0.35)]' : ''}`} style={{ transition: 'opacity 0.3s ease' }}>
+            <Link key={ev.slug} href={ev.href || `/event-it/${ev.slug}`} data-category={categoryFor(ev.region)} className={`group relative rounded-xl overflow-hidden aspect-[3/4] block`} style={{ transition: 'opacity 0.3s ease' }}>
               <img src={ev.img} {...responsive(ev.img, SIZES.card)} {...imgDims(ev.img)} alt={`${ev.name}, event IT infrastructure by IP Care`} loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"/>
               <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(7,16,42,0.0) 0%, rgba(7,16,42,0.15) 45%, rgba(7,16,42,0.75) 100%)' }}/>
               <div className="absolute bottom-0 left-0 right-0 p-5">
