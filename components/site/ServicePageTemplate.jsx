@@ -175,7 +175,7 @@ export default function ServicePageTemplate({ data, related, breadcrumb, spokeGr
                     // sourced from lib/case-studies-data.js. Omit for no section.
     eventTimeline,  // { eyebrow, heading, intro, groups: [{ year, items: [{ name, date, venue, latest }] }] }
                     // — year-grouped delivery record for recurring event series (e.g. UFC UAE).
-    photoGallery,   // { eyebrow, heading, intro, photos: [{ src, alt, caption, pos }] }
+    photoGallery,   // { eyebrow, heading, intro, layout?: 'single' (one uncropped 1200x630 image), photos: [{ src, alt, caption, pos }] }
                     // — on-site delivery photos (e.g. UFC 333). Omit for no section.
     localProof,     // Dubai / Abu Dhabi pages only — built by lib/local-proof.js:
                     // { cityName, heading, intro, projects[], office, siblings[], otherCity }
@@ -504,7 +504,7 @@ export default function ServicePageTemplate({ data, related, breadcrumb, spokeGr
                 </p>
               )}
             </div>
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className={photoGallery.layout === 'single' ? 'grid gap-5 max-w-[900px] mx-auto' : 'grid gap-5 sm:grid-cols-2 lg:grid-cols-3'}>
               {photoGallery.photos.map((p) => (
                 <figure
                   key={p.src}
@@ -517,7 +517,7 @@ export default function ServicePageTemplate({ data, related, breadcrumb, spokeGr
                     loading="lazy"
                     decoding="async"
                     className="w-full object-cover"
-                    style={{ aspectRatio: '4 / 3', objectPosition: p.pos || 'center' }}
+                    style={{ aspectRatio: photoGallery.layout === 'single' ? '1200 / 630' : '4 / 3', objectPosition: p.pos || 'center' }}
                   />
                   {p.caption && (
                     <figcaption className="px-5 py-4 text-sm leading-relaxed" style={{ color: T_BODY }}>

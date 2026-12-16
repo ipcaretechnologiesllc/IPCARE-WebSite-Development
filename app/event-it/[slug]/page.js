@@ -157,6 +157,18 @@ export default async function EventSubPage(props) {
       description: event.tech,
       ...rightsHolderField,
     } }),
+  } : sub.caseStudy ? {
+    // Product case studies with no events-portfolio entry (lib/fortinet-case-studies.js):
+    // an Article with no Event node, since they are anonymised under the client NDA.
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: sub.h1,
+    description: sub.metaDescription,
+    image: [`${BASE}${sub.ogImage}`],
+    ...(sub.datePublished ? { datePublished: sub.datePublished, dateModified: sub.dateModified || sub.datePublished } : {}),
+    author: ORG_REF,
+    publisher: ORG_REF,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': `${BASE}/event-it/${params.slug}` },
   } : null
 
   return (

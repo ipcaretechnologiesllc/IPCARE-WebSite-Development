@@ -54,6 +54,10 @@ IP Care Technologies provides end-to-end IT services for organizations of all si
 - [About](${BASE}/about) | [Careers](${BASE}/careers) | [Contact](${BASE}/contact)
 
 ## Cornerstone Articles
+- [FortiNAC: What Network Access Control Does, and What to Validate First](${BASE}/blog/fortinac-network-access-control-uae): How FortiNAC discovers and controls wired devices, and why to test switch enforcement first
+- [FortiPAM and FortiIdentity Cloud: Controlling Who Administers Your Network](${BASE}/blog/fortipam-fortiidentity-cloud-privileged-access): MFA, named accounts, approved and recorded privileged sessions
+- [FortiNDR: What Network Detection Sees, and What It Cannot](${BASE}/blog/fortindr-network-detection-and-response-guide): Mirror design, baselines and blind spots for passive network detection
+- [FortiAnalyzer: Central Logging That Becomes Your Evidence](${BASE}/blog/fortianalyzer-central-logging-guide): Sizing, time sync, alert ownership and SIEM forwarding
 - [NESA Compliance in 90 Days: What Actually Moves the Needle](${BASE}/blog/nesa-compliance-90-days): Practical roadmap for UAE NESA/IAS compliance
 - [NESA vs ISO 27001: Where They Overlap, Where They Don't, and Which to Do First](${BASE}/blog/nesa-vs-iso-27001): Comparing the two compliance frameworks for UAE organizations
 - [Inside a NESA Audit: A 5-Day Walkthrough of What Actually Happens](${BASE}/blog/inside-a-nesa-audit): What to expect during a NESA compliance audit
@@ -77,6 +81,10 @@ IP Care Technologies provides end-to-end IT services for organizations of all si
 - [Session Hijacking Incident Response Case Study](${BASE}/services/cybersecurity/incident-response/case-study-session-theft): How infostealer malware stole a live browser session and bypassed both password and MFA, and how IP Care investigated, rebuilt and hardened the endpoint
 - [Event IT Portfolio](${BASE}/event-it/portfolio): Case studies from major events (FIFA, NBA, UFC, EuroLeague, international finance summit)
 - [International Finance Summit Case Study](${BASE}/event-it/finance-summit-abu-dhabi-2026): Event network and Fortinet security platform for a major international finance summit in Abu Dhabi, 2026, on a temporary event campus (anonymised)
+- [FortiNAC at a Finance Summit Case Study](${BASE}/event-it/fortinac-network-access-control-event-case-study): Network access control for a temporary finance summit campus: a redundant FortiNAC-F pair, switch validation first, wired scope only. (anonymised)
+- [FortiPAM at a Finance Summit Case Study](${BASE}/event-it/fortipam-privileged-access-event-case-study): Named administrator accounts, brokered and recorded privileged sessions and a tested break-glass path for a temporary finance summit network. (anonymised)
+- [FortiNDR at a Finance Summit Case Study](${BASE}/event-it/fortindr-network-detection-event-case-study): A virtual FortiNDR Cloud sensor on mirrored core traffic, a baseline before the live days and honest coverage limits. (anonymised)
+- [FortiAnalyzer at a Finance Summit Case Study](${BASE}/event-it/fortianalyzer-event-logging-case-study): One central record of the Fortinet platform: alerts to the helpdesk, a SIEM feed to the event owner and a post-event report from the full archive. (anonymised)
 - [Rental Categories](${BASE}/rental): Laptops, tablets, networking, CCTV, servers and bundle packages
 - [Careers](${BASE}/careers): Open roles at IP Care Technologies
 

@@ -51,6 +51,10 @@ function parseKbDate(str) {
 // Event case-study pages whose content was written after the event ended.
 const EVENT_PAGE_DATES = {
   'finance-summit-abu-dhabi-2026': '2026-12-16',
+  'fortinac-network-access-control-event-case-study': '2026-12-16',
+  'fortipam-privileged-access-event-case-study': '2026-12-16',
+  'fortindr-network-detection-event-case-study': '2026-12-16',
+  'fortianalyzer-event-logging-case-study': '2026-12-16',
 }
 
 const HUB_DATES = {

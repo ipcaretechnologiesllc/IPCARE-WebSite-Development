@@ -99,6 +99,22 @@ function buildEntries() {
     })
   }
 
+
+  // Anonymised Fortinet product case studies from the same finance summit (lib/fortinet-case-studies.js).
+  for (const slug of ['fortinac-network-access-control-event-case-study', 'fortipam-privileged-access-event-case-study', 'fortindr-network-detection-event-case-study', 'fortianalyzer-event-logging-case-study']) {
+    const sub = getEventSubpage(slug)
+    if (sub) {
+      events.push({
+        href: `/event-it/${slug}`,
+        title: sub.h1.replace(/: .*$/, ''),
+        summary: sub.metaDescription,
+        tag: 'Event IT · Cybersecurity',
+        meta: 'Abu Dhabi · 2026',
+        group: 'Major events',
+      })
+    }
+  }
+
   const ufc333 = getEventSubpage('ufc-333')
   if (ufc333) {
     events.push({
