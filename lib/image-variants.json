@@ -331,25 +331,9 @@
    960
   ]
  },
- "/images/fortinet/fortianalyzer-card-v2.jpg": {
-  "w": 1200,
-  "h": 750,
-  "v": [
-   480,
-   960
-  ]
- },
  "/images/fortinet/fortianalyzer-og-v2.jpg": {
   "w": 1200,
   "h": 630,
-  "v": [
-   480,
-   960
-  ]
- },
- "/images/fortinet/fortinac-card-v2.jpg": {
-  "w": 1200,
-  "h": 750,
   "v": [
    480,
    960
@@ -363,25 +347,9 @@
    960
   ]
  },
- "/images/fortinet/fortindr-card-v2.jpg": {
-  "w": 1200,
-  "h": 750,
-  "v": [
-   480,
-   960
-  ]
- },
  "/images/fortinet/fortindr-og-v2.jpg": {
   "w": 1200,
   "h": 630,
-  "v": [
-   480,
-   960
-  ]
- },
- "/images/fortinet/fortipam-card-v2.jpg": {
-  "w": 1200,
-  "h": 750,
   "v": [
    480,
    960
