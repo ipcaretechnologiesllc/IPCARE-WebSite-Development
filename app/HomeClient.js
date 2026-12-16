@@ -895,7 +895,7 @@ function RentalTeaser() {
 /* ---------------- Events Portfolio ---------------- */
 function EventsPortfolio() {
   const events = [
-    { slug: 'finance-summit-abu-dhabi-2026', name: 'International Finance Summit 2026', loc: 'Abu Dhabi • 2026', region: 'Conferences', img: '/events/finance-summit-2026.webp', featured: true },
+    { slug: 'finance-summit-abu-dhabi-2026', name: 'International Finance Summit 2026', loc: 'Abu Dhabi • 2026', region: 'Conferences', img: '/events/finance-summit-2026-card.webp', featured: true },
     { slug: 'fifa-club-world-cup', name: 'FIFA Club World Cup', loc: 'Abu Dhabi, UAE • 2022', region: 'Sports', img: '/events/fifa-club-world-cup.webp' },
     { slug: 'ufc-uae', name: 'UFC Events in UAE', loc: 'Yas Island, Abu Dhabi • 2020-2026', region: 'Sports', img: '/events/ufc-uae.webp' },
     { slug: 'nba-abu-dhabi-games', name: 'NBA Abu Dhabi Games', loc: 'Etihad Arena • 2022, 2023, 2024, 2025', region: 'Sports', img: '/events/nba-abu-dhabi-games.webp' },
