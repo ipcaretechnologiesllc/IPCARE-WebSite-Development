@@ -64,7 +64,7 @@ const HUB_DATES = {
   '/portfolio':                            '2026-07-05',
   '/case-studies':                         '2026-12-16',
   '/products':                             '2026-07-23',
-  '/rental':                               '2026-10-12',  // Abu Dhabi/Dubai computer rental section
+  '/rental':                               '2026-12-23',  // delivery and pick-up shown as extra
   '/event-it':                             '2026-12-16',
   '/event-it/portfolio':                   '2026-12-16',
   '/cybersecurity-advisory':               '2026-11-15',  // FAQ and managed-services links added
@@ -178,10 +178,12 @@ const INDUSTRY_DATES = {
 }
 
 // Rental lastmod. Every rental category and product page shows its rates, and all rates
-// changed on 2026-10-08, so that is the floor for the whole section. RENTAL_DATES holds
+// were relabelled on 2026-12-23 (delivery and pick-up charged separately), so that is the
+// floor for the whole section; the later of floor and per-page date wins. RENTAL_DATES holds
 // later per-page edits, keyed by category slug or 'category/product'. Bump these when a
 // rental page's visible content changes: a date that never moves tells Google nothing.
-const RENTAL_LASTMOD = '2026-10-08'
+const RENTAL_LASTMOD = '2026-12-23'
+const rentalLastmod = (key) => [RENTAL_DATES[key], RENTAL_LASTMOD].filter(Boolean).sort().pop()
 const RENTAL_DATES = {
   'event-wifi':                        '2026-11-15',
   'servers':                           '2026-10-12',
@@ -306,10 +308,10 @@ export default async function sitemap() {
 
   // Rental — categories + products
   for (const slug of Object.keys(rentalCategories || {})) {
-    entries.push({ url: `${BASE}/rental/${slug}`, lastModified: RENTAL_DATES[slug] || RENTAL_LASTMOD, changeFrequency: 'monthly', priority: P_CATEGORY })
+    entries.push({ url: `${BASE}/rental/${slug}`, lastModified: rentalLastmod(slug), changeFrequency: 'monthly', priority: P_CATEGORY })
   }
   for (const { category, product } of getAllProductParams() || []) {
-    entries.push({ url: `${BASE}/rental/${category}/${product}`, lastModified: RENTAL_DATES[`${category}/${product}`] || RENTAL_LASTMOD, changeFrequency: 'monthly', priority: P_DETAIL })
+    entries.push({ url: `${BASE}/rental/${category}/${product}`, lastModified: rentalLastmod(`${category}/${product}`), changeFrequency: 'monthly', priority: P_DETAIL })
   }
 
   // Event IT — only slugs that have a built subpage (getAllEventSubSlugs = Object.keys(subpages)).

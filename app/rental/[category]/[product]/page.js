@@ -43,10 +43,10 @@ export async function generateMetadata(props) {
   // name, then only the spec's first clause, then no spec) until the sentence fits.
   const leadSpec = p.specs[0].split(/ · | — |, /)[0]
   const descriptions = [
-    `Rent ${name} in ${RENTAL_REGION.prose}. ${p.specs[0]}. ${rateLine} Delivery and setup included.`,
-    `Rent ${name} in ${RENTAL_REGION.short}. ${p.specs[0]}. ${rateLine} Delivery and setup included.`,
-    `Rent ${name} in ${RENTAL_REGION.short}. ${leadSpec}. ${rateLine} Delivery and setup included.`,
-    `Rent ${name} in ${RENTAL_REGION.short}. ${rateLine} Delivery and setup included.`,
+    `Rent ${name} in ${RENTAL_REGION.prose}. ${p.specs[0]}. ${rateLine} Setup included.`,
+    `Rent ${name} in ${RENTAL_REGION.short}. ${p.specs[0]}. ${rateLine} Setup included.`,
+    `Rent ${name} in ${RENTAL_REGION.short}. ${leadSpec}. ${rateLine} Setup included.`,
+    `Rent ${name} in ${RENTAL_REGION.short}. ${rateLine} Setup included.`,
   ]
   const description = seo.description || descriptions.find((d) => d.length <= 160) || descriptions.at(-1)
   return {
@@ -130,7 +130,7 @@ export default async function ProductDetailPage(props) {
   // breaches Google's requirement that marked-up content be visible to users.
   const includedFaq = {
     q: `What's included when I rent the ${product.brand} ${product.model}?`,
-    a: `Rental of the ${product.brand} ${product.model} includes delivery, collection and setup across ${isCaSite() ? 'the UAE and Canada' : 'Dubai, Abu Dhabi and the wider UAE'}, plus standard accessories and configuration to your requirements. Technical support is included for the duration of the rental. MDM enrolment, locked stands and tethers, standby spare units, a dedicated on-site engineer and damage waiver are quoted separately.`,
+    a: `Rental of the ${product.brand} ${product.model} includes setup across ${isCaSite() ? 'the UAE and Canada' : 'Dubai, Abu Dhabi and the wider UAE'}, plus standard accessories and configuration to your requirements. Technical support is included for the duration of the rental. Delivery and pick-up are charged separately and confirmed on your quote. MDM enrolment, locked stands and tethers, standby spare units, a dedicated on-site engineer and damage waiver are quoted separately.`,
   }
   const minimumPeriodFaq = {
     q: 'What is the minimum rental period?',
@@ -140,7 +140,7 @@ export default async function ProductDetailPage(props) {
   }
   const deliveryFaq = {
     q: 'How quickly can this be delivered?',
-    a: 'Plan on one to two days between confirmed order and delivery across the UAE. That window is the pre-delivery configuration work: imaging, enrolment and lockdown are completed before dispatch rather than at your site. Larger quantities or upcountry locations may need longer, so share your dates early.',
+    a: 'Plan on one to two days between confirmed order and delivery across the UAE. That window is the pre-delivery configuration work: imaging, enrolment and lockdown are completed before dispatch rather than at your site. Larger quantities or upcountry locations may need longer, so share your dates early. Delivery and pick-up are charged separately and confirmed on your quote.',
   }
   const supportFaq = {
     q: 'Is technical support included during the rental period?',

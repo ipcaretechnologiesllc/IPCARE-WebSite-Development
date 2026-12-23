@@ -58,7 +58,7 @@ const CATEGORY_ALT = {
 }
 
 const WHY_ITEMS = [
-  { icon: 'Truck',   t: 'Delivery & Setup Included',    d: 'White-glove delivery, rack-and-stack and full configuration, not a hidden extra like other vendors.' },
+  { icon: 'Settings', t: 'Setup & Configuration Included', d: 'Rack-and-stack and full configuration come with every rental. Delivery and pick-up are quoted separately.' },
   { icon: 'Wrench',  t: 'Experienced Engineers On-Site', d: 'Our engineers stay through your event or project, not just for handover.' },
   isCaSite()
     ? { icon: 'Globe2',  t: 'UAE + Canada Coverage',        d: 'One partner, two regions, consistent SLA and support. Dubai, Abu Dhabi, Toronto, Vancouver.' }
@@ -119,7 +119,7 @@ export default function RentalHubClient({ localSection = null }) {
             {RENTAL_REGION.short}
           </h1>
           <p className="body-text mt-5 text-base md:text-lg reveal">
-            Short-term and long-term rentals. Delivery and setup included. Experienced engineers on-site.
+            Short-term and long-term rentals. Setup included, delivery and pick-up quoted separately. Experienced engineers on-site.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-3 reveal">
             <a href="#categories" className="btn-primary">
@@ -250,7 +250,7 @@ export default function RentalHubClient({ localSection = null }) {
               Bundle Packages
             </h2>
             <p className="mt-4 text-base max-w-2xl mx-auto" style={{ color: '#4A5568' }}>
-              Sized for common use cases, everything assembled, delivered and set up. One line item, one price.
+              Sized for common use cases, everything assembled and set up. One line item, one price, with delivery and pick-up quoted separately.
             </p>
           </div>
 

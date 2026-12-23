@@ -148,7 +148,7 @@ ${servicesSection(BASE, ca)}
 
 ## IT equipment rental
 
-Rental includes delivery and setup in Dubai and Abu Dhabi. Rates are listed per item; quotes for multi-item or GCC projects are per project.
+Rental includes setup in Dubai and Abu Dhabi. Delivery and pick-up are charged separately. Rates are listed per item; quotes for multi-item or GCC projects are per project.
 
 ${rentalSection(BASE)}
 

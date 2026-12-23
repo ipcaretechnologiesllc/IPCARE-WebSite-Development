@@ -12,7 +12,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { ArrowRight, PhoneCall, ShieldCheck, Headphones, Award, Truck, MapPin } from 'lucide-react'
+import { ArrowRight, PhoneCall, ShieldCheck, Headphones, Award, Wrench, MapPin } from 'lucide-react'
 import EnquirySuccessCard from '@/components/site/EnquirySuccessCard'
 import { getRecaptchaToken } from '@/lib/recaptcha-client'
 import { postWithRetry } from '@/lib/post-with-retry'
@@ -40,14 +40,14 @@ const VARIANTS = {
       { I: Headphones, text: '24/7 Support Across The UAE & GCC' },
     ],
   },
-  // Points reuse claims the rental hub already makes ("Delivery & Setup Included",
+  // Points reuse claims the rental hub already makes ("Setup & Configuration Included",
   // technical support, Dubai & Abu Dhabi) — don't add new promises here.
   rental: {
     eyebrow: 'Rental Quote By Phone',
     heading: <>Need It Fast? <span className="text-[#E87722]">Get A Quote By Phone</span></>,
     sub: <>Tap What You Need. Our Rental Team Calls You Back Within <strong className="text-white">4 Business Hours</strong>.</>,
     points: [
-      { I: Truck, text: 'Delivery & Setup Included' },
+      { I: Wrench, text: 'Setup & Configuration Included' },
       { I: Headphones, text: 'Technical Support During Your Rental' },
       { I: MapPin, text: 'Serving Dubai & Abu Dhabi' },
     ],

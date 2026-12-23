@@ -128,7 +128,7 @@ const HERO_SLIDES = [
     headline: 'Enterprise ',
     headlineAccent: 'IT Equipment',
     headlineSuffix: ', Ready When You Are',
-    description: 'Laptops, networking gear, event WiFi, CCTV, and testing equipment, short or long-term, delivered and set up by our engineers.',
+    description: 'Laptops, networking gear, event WiFi, CCTV, and testing equipment, short or long-term, set up by our engineers.',
     bg: '/images/hero-desktop/hero-rental.webp',
     mobileBg: '/images/hero-mobile/hero-m-rental.webp',
     cta: { primary: { label: 'Browse Equipment', href: '/rental' }, secondary: { label: 'Get a Rental Quote', href: '/contact' } },

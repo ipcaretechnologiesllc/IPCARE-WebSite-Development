@@ -6,7 +6,7 @@ import { isCaSite, RENTAL_REGION } from '@/lib/seo-region'
 
 export const revalidate = 3600
 
-const HUB_DESCRIPTION = `IT equipment rental in ${RENTAL_REGION.prose}: laptops, MacBooks, iPads, event WiFi, servers and CCTV. Delivered and set up by certified engineers.`
+const HUB_DESCRIPTION = `IT equipment rental in ${RENTAL_REGION.prose}: laptops, MacBooks, iPads, event WiFi, servers and CCTV. Set up by certified engineers.`
 
 export const metadata = {
   title: 'IT Equipment Rental Dubai & Abu Dhabi: Laptops, WiFi & Servers',
@@ -88,7 +88,7 @@ function LocalRentalSection() {
           Computer Rental in Abu Dhabi and Dubai
         </h2>
         <p className="text-base md:text-lg leading-relaxed mb-4" style={{ color: '#4A5568' }}>
-          Our rental team is based in Abu Dhabi, so laptops, desktops, MacBooks, iPads and printers are delivered, set up and collected across Abu Dhabi, Al Ain and Dubai, and on to Sharjah and the rest of the UAE. Plan on one to two days between confirmed order and delivery, whichever emirate the office, training room or event is in.
+          Our rental team is based in Abu Dhabi, so laptops, desktops, MacBooks, iPads and printers are delivered, set up and collected across Abu Dhabi, Al Ain and Dubai, and on to Sharjah and the rest of the UAE. Plan on one to two days between confirmed order and delivery, whichever emirate the office, training room or event is in. Delivery and pick-up are quoted separately from the rental rate.
         </p>
         <p className="text-base md:text-lg leading-relaxed mb-8" style={{ color: '#4A5568' }}>
           Computers are configured before they ship: imaged to your build, joined to your domain or enrolled in your MDM, so they are ready on day one rather than a setup job on your floor.
