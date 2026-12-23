@@ -5,7 +5,7 @@ import Header from '@/components/site/Header'
 import Footer from '@/components/site/Footer'
 import ProductCard from '@/components/rental/ProductCard'
 import QuickEnquiry from '@/components/site/QuickEnquiry'
-import { getCategory, getAllCategorySlugs, getCrossListedProducts } from '@/lib/rental-data'
+import { getCategory, getAllCategorySlugs, getCrossListedProducts, UNBRANDED } from '@/lib/rental-data'
 import { RENTAL_REGION } from '@/lib/seo-region'
 import { ORG_REF, schemaImage } from '@/lib/schema'
 import { OG_IMAGES } from '@/lib/og'
@@ -84,7 +84,7 @@ export default async function CategoryPage(props) {
       ...(!p.rates ? { name: `${p.brand} ${p.model}` } : { item: {
         '@type': 'Product',
         name: `${p.brand} ${p.model}`,
-        brand: { '@type': 'Brand', name: p.brand },
+        ...(p.brand !== UNBRANDED ? { brand: { '@type': 'Brand', name: p.brand } } : {}),
         image: schemaImage(p.image),
         url: `${BASE}/rental/${categorySlug}/${p.slug}`,
         offers: {

@@ -219,7 +219,6 @@ const RENTAL_DATES = {
   'networking/fortigate-300c':                      '2026-10-14',
   'networking/fortigate-100d':                      '2026-10-14',
   'networking/fortigate-501e':                      '2026-10-14',
-  'networking/palo-alto-pa-440':                    '2026-10-13',
   'networking/unifi-usw-24-poe':                    '2026-10-27',
   'networking/unifi-usw-48-poe':                    '2026-10-27',
   'bundles/event-10-person':                        '2026-10-13',

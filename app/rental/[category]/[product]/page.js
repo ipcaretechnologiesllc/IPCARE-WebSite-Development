@@ -6,7 +6,7 @@ import Footer from '@/components/site/Footer'
 import ProductDetailClient from './ProductDetailClient'
 import ProductCard from '@/components/rental/ProductCard'
 import QuickEnquiry from '@/components/site/QuickEnquiry'
-import { getProduct, getAllProductParams, getRelatedProducts, resolveProductRefs, productSeo } from '@/lib/rental-data'
+import { getProduct, getAllProductParams, getRelatedProducts, resolveProductRefs, productSeo, UNBRANDED } from '@/lib/rental-data'
 import { isCaSite, RENTAL_REGION } from '@/lib/seo-region'
 import { ORG_REF, schemaImage } from '@/lib/schema'
 import { OG_IMAGES } from '@/lib/og'
@@ -113,11 +113,10 @@ export default async function ProductDetailPage(props) {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: `${product.brand} ${product.model}`,
-    brand: { '@type': 'Brand', name: product.brand },
+    ...(product.brand !== UNBRANDED ? { brand: { '@type': 'Brand', name: product.brand }, mpn: product.model } : {}),
     description: product.specs.join('. '),
     image: (product.images || [product.image]).map(schemaImage),
     sku: product.slug,
-    mpn: product.model,
     category: product.categoryName,
     url: productUrl,
     offers: {
