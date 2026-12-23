@@ -353,7 +353,7 @@ export default function RentalHubClient({ localSection = null }) {
           </h2>
           <p className="text-white/75 text-base md:text-lg max-w-xl mx-auto mb-8">
             Our rental catalogue has 500+ items. Tell us your project and we&apos;ll source the right
-            kit, delivered and configured.
+            kit and configure it before it reaches you.
           </p>
           <CTAPhoneButtons />
         </div>

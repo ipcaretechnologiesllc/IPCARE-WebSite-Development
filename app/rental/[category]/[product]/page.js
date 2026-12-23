@@ -36,17 +36,21 @@ export async function generateMetadata(props) {
   const title = seo.title || templateTitle
   // Day-rate-only products must not advertise weekly/monthly rates in the snippet Google
   // shows — the page no longer offers them.
-  const rateLine = p.rates?.monthly != null
-    ? 'Daily, weekly and monthly rates.'
-    : `Day rate AED ${p.rates?.daily}.`
+  // Quote-only products (rates: null in lib/rental-data.js) have no published price.
+  const rateLine = !p.rates
+    ? 'Price on request.'
+    : p.rates.monthly != null
+      ? 'Daily, weekly and monthly rates.'
+      : `Day rate AED ${p.rates.daily}.`
   // Google cuts snippets at ~160 characters, so fall back to shorter wordings (short region
   // name, then only the spec's first clause, then no spec) until the sentence fits.
   const leadSpec = p.specs[0].split(/ · | — |, /)[0]
+  const setupLine = p.rates ? ' Setup included.' : ''
   const descriptions = [
-    `Rent ${name} in ${RENTAL_REGION.prose}. ${p.specs[0]}. ${rateLine} Setup included.`,
-    `Rent ${name} in ${RENTAL_REGION.short}. ${p.specs[0]}. ${rateLine} Setup included.`,
-    `Rent ${name} in ${RENTAL_REGION.short}. ${leadSpec}. ${rateLine} Setup included.`,
-    `Rent ${name} in ${RENTAL_REGION.short}. ${rateLine} Setup included.`,
+    `Rent ${name} in ${RENTAL_REGION.prose}. ${p.specs[0]}. ${rateLine}${setupLine}`,
+    `Rent ${name} in ${RENTAL_REGION.short}. ${p.specs[0]}. ${rateLine}${setupLine}`,
+    `Rent ${name} in ${RENTAL_REGION.short}. ${leadSpec}. ${rateLine}${setupLine}`,
+    `Rent ${name} in ${RENTAL_REGION.short}. ${rateLine}${setupLine}`,
   ]
   const description = seo.description || descriptions.find((d) => d.length <= 160) || descriptions.at(-1)
   return {
@@ -75,6 +79,9 @@ export default async function ProductDetailPage(props) {
   const BASE = (process.env.NEXT_PUBLIC_BASE_URL || 'https://www.ipcare.ae')
   const productUrl = `${BASE}/rental/${params.category}/${params.product}`
 
+  // rates: null means the product is quoted per project and shows no price anywhere.
+  const quoteOnly = !product.rates
+
   // Only the rental bands this product is actually priced for. Testing instruments are
   // day-rate only; everything else carries all three. Drives both the schema below and
   // keeps it consistent with the duration selector the visitor sees.
@@ -84,7 +91,25 @@ export default async function ProductDetailPage(props) {
     { key: 'monthly', days: 30, name: 'Monthly rental rate' },
   ].filter((b) => product.rates?.[b.key] != null)
     .map((b) => ({ ...b, price: product.rates[b.key] }))
-  const productSchema = {
+  const areaServed = [
+    { '@type': 'City', name: 'Dubai' },
+    { '@type': 'City', name: 'Abu Dhabi' },
+    { '@type': 'Country', name: 'United Arab Emirates' },
+    ...(isCaSite() ? [{ '@type': 'Country', name: 'Canada' }] : []),
+  ]
+  // Google rejects a Product without offers, reviews or ratings, and a quote-only item has
+  // no price to publish, so those pages describe the rental as a Service instead.
+  const productSchema = quoteOnly ? {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: `${product.brand} ${product.model} rental`,
+    serviceType: `${product.categoryName} rental`,
+    description: product.specs.join('. '),
+    image: (product.images || [product.image]).map(schemaImage),
+    url: productUrl,
+    provider: ORG_REF,
+    areaServed,
+  } : {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: `${product.brand} ${product.model}`,
@@ -109,12 +134,7 @@ export default async function ProductDetailPage(props) {
       itemCondition: 'https://schema.org/NewCondition',
       url: productUrl,
       seller: ORG_REF,
-      areaServed: [
-        { '@type': 'City', name: 'Dubai' },
-        { '@type': 'City', name: 'Abu Dhabi' },
-        { '@type': 'Country', name: 'United Arab Emirates' },
-        ...(isCaSite() ? [{ '@type': 'Country', name: 'Canada' }] : []),
-      ],
+      areaServed,
       priceSpecification: ratedBands.map((b) => ({
         '@type': 'UnitPriceSpecification',
         price: b.price,
@@ -134,13 +154,17 @@ export default async function ProductDetailPage(props) {
   }
   const minimumPeriodFaq = {
     q: 'What is the minimum rental period?',
-    a: product.rates?.monthly != null
+    a: quoteOnly
+      ? 'We agree the period with you and quote for it, from a single event to several months. Send your dates, site and network size, and the quote will list the equipment, setup, delivery and pick-up separately, excluding VAT.'
+      : product.rates.monthly != null
       ? 'One day. Daily, weekly and monthly rates are available, and the weekly and monthly bands offer better value on anything running beyond a few days. Rates shown are indicative, per unit and exclude VAT.'
       : 'One day, and this item is quoted on a day rate. For longer commissioning or handover phases, contact us and we will price the full period against your project rather than billing day by day. Rates shown are indicative, per unit and exclude VAT.',
   }
   const deliveryFaq = {
     q: 'How quickly can this be delivered?',
-    a: 'Plan on one to two days between confirmed order and delivery across the UAE. That window is the pre-delivery configuration work: imaging, enrolment and lockdown are completed before dispatch rather than at your site. Larger quantities or upcountry locations may need longer, so share your dates early. Delivery and pick-up are charged separately and confirmed on your quote.',
+    a: quoteOnly
+      ? 'Security equipment is configured and tested to your design before it leaves us, so the lead time depends on the scope. We confirm it on your quote. Share your event or go-live date early. Delivery and pick-up are charged separately.'
+      : 'Plan on one to two days between confirmed order and delivery across the UAE. That window is the pre-delivery configuration work: imaging, enrolment and lockdown are completed before dispatch rather than at your site. Larger quantities or upcountry locations may need longer, so share your dates early. Delivery and pick-up are charged separately and confirmed on your quote.',
   }
   const supportFaq = {
     q: 'Is technical support included during the rental period?',
@@ -211,6 +235,33 @@ export default async function ProductDetailPage(props) {
                   <p key={i} className="leading-relaxed mb-4" style={{ color: '#58595B' }}>{p}</p>
                 ))}
 
+                {/* Other sizes or configurations of the same item that don't have their own page. */}
+                {product.content.options && (
+                  <div className="mt-8 mb-6">
+                    <h2 id={headingId(product.content.options.h2)} className="text-2xl font-bold mb-4" style={{ color: '#0B1A46' }}>{product.content.options.h2}</h2>
+                    <div className="overflow-x-auto rounded-lg" style={{ border: '1px solid #E2E6EE' }} role="region" aria-label={product.content.options.h2} tabIndex={0}>
+                      <table className="w-full min-w-[560px] text-sm text-left">
+                        <caption className="sr-only">{product.content.options.h2}</caption>
+                        <thead style={{ background: '#F4F6FA', color: '#0B1A46' }}>
+                          <tr>
+                            {product.content.options.columns.map((c) => <th key={c} scope="col" className="px-4 py-3 font-semibold">{c}</th>)}
+                          </tr>
+                        </thead>
+                        <tbody style={{ color: '#58595B' }}>
+                          {product.content.options.rows.map((row) => (
+                            <tr key={row[0]} style={{ borderTop: '1px solid #E2E6EE' }}>
+                              {row.map((cell, i) => i === 0
+                                ? <th key={i} scope="row" className="px-4 py-3 font-semibold" style={{ color: '#0B1A46' }}>{cell}</th>
+                                : <td key={i} className="px-4 py-3">{cell}</td>)}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                    {product.content.options.note && <p className="mt-3 text-sm" style={{ color: '#58595B' }}>{product.content.options.note}</p>}
+                  </div>
+                )}
+
                 {product.content.usedFor?.length > 0 && (
                   <div className="mt-8 mb-6">
                     <h2 id="typical-deployments" className="text-2xl font-bold mb-4" style={{ color: '#0B1A46' }}>Typical deployments</h2>
@@ -231,10 +282,16 @@ export default async function ProductDetailPage(props) {
                 {product.content.readMore && (
                   <div className="mb-10 rounded-lg p-5" style={{ background: '#F4F6FA', borderLeft: '3px solid #E87722' }}>
                     <div className="mono text-[11px] uppercase tracking-widest mb-2" style={{ color: '#58595B' }}>Further reading</div>
-                    <Link href={product.content.readMore.href} className="font-semibold hover:underline inline-flex items-center gap-1.5" style={{ color: '#0B1A46' }}>
-                      {product.content.readMore.label}
-                      <Icons.ArrowRight size={15} className="text-[#E87722]"/>
-                    </Link>
+                    <ul className="space-y-2">
+                      {[].concat(product.content.readMore).map(({ href, label }) => (
+                        <li key={href}>
+                          <Link href={href} className="font-semibold hover:underline inline-flex items-center gap-1.5" style={{ color: '#0B1A46' }}>
+                            {label}
+                            <Icons.ArrowRight size={15} className="text-[#E87722] flex-shrink-0"/>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 )}
               </>

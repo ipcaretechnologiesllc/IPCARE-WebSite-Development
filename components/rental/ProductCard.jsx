@@ -35,6 +35,9 @@ export default function ProductCard({ product, categorySlug }) {
             <span className="text-xs" style={{ color: '#58595B' }}> / day</span>
           </div>
         )}
+        {!product.rates && (
+          <div className="mb-4 font-bold text-lg" style={{ color: '#0B1A46' }}>Price on request</div>
+        )}
         {/* Only show bands the product is actually priced for — testing instruments are
             day-rate only, and advertising a weekly pill with no weekly rate behind it
             sends the visitor to a selector that doesn't offer it. */}

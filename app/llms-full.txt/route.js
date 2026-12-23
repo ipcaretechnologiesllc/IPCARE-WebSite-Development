@@ -68,7 +68,7 @@ function rentalSection(BASE) {
     const products = (cat.products || []).map((p) => {
       const r = p.rates || {}
       const rates = [r.daily && `${aed(r.daily)}/day`, r.weekly && `${aed(r.weekly)}/week`, r.monthly && `${aed(r.monthly)}/month`].filter(Boolean).join(', ')
-      return `- [${p.brand} ${p.model}](${BASE}/rental/${slug}/${p.slug}): ${(p.specs || []).join('; ')}${rates ? `. Rates: ${rates}` : ''}`
+      return `- [${p.brand} ${p.model}](${BASE}/rental/${slug}/${p.slug}): ${(p.specs || []).join('; ')}${rates ? `. Rates: ${rates}` : '. Price on request'}`
     }).join('\n')
     return [`### ${cat.name}`, `URL: ${BASE}/rental/${slug}`, text(cat.description), products].filter(Boolean).join('\n\n')
   }).join('\n\n')

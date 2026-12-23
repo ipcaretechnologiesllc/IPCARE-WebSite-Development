@@ -22,7 +22,9 @@ export default function ProductDetailClient({ product, categorySlug }) {
   // exist. Default to weekly where it does, otherwise the first band that's priced —
   // a hardcoded 'weekly' would otherwise be sent to the quote cart as a duration the
   // product has no rate for.
-  const availableDurations = DURATIONS.filter((d) => product.rates?.[d.key] != null)
+  // Quote-only products (rates: null) offer every duration and show "On request" for the price.
+  const quoteOnly = !product.rates
+  const availableDurations = quoteOnly ? DURATIONS : DURATIONS.filter((d) => product.rates[d.key] != null)
   const [duration, setDuration] = useState(
     availableDurations.some((d) => d.key === 'weekly') ? 'weekly' : (availableDurations[0]?.key || 'daily')
   )
@@ -81,13 +83,15 @@ export default function ProductDetailClient({ product, categorySlug }) {
                   {product.rates?.[d.key] != null && (
                     <div className="mono text-[13px] font-bold mt-1">AED {product.rates[d.key].toLocaleString('en-AE')}</div>
                   )}
+                  {quoteOnly && <div className="text-[13px] font-bold mt-1">On request</div>}
                   <div className="mono text-[10px] opacity-75">{d.sub}</div>
                 </button>
               ))}
             </div>
             <p className="mt-3 text-[11px] leading-relaxed" style={{ color: '#58595B' }}>
-              Indicative rates per unit, excluding VAT, delivery and pick-up. Setup is included.
-              Final pricing is scoped per project and confirmed on your quote.
+              {quoteOnly
+                ? 'Priced per project. Your quote lists the equipment, setup, delivery and pick-up separately, excluding VAT.'
+                : 'Indicative rates per unit, excluding VAT, delivery and pick-up. Setup is included. Final pricing is scoped per project and confirmed on your quote.'}
             </p>
             <details className="mt-3">
               <summary className="mono text-[11px] text-[#E87722] cursor-pointer uppercase tracking-widest hover:underline">Custom date range ↗</summary>
@@ -116,7 +120,7 @@ export default function ProductDetailClient({ product, categorySlug }) {
           {/* Delivery note */}
           <div className="mt-6 p-4 rounded-xl space-y-2" style={{ background: '#FFFFFF', border: '1px solid rgba(11,26,70,0.08)', boxShadow: '0 8px 32px rgba(10,26,70,0.08)' }}>
             <div className="text-sm flex items-start gap-2" style={{ color: '#0B1A46' }}><Icons.Truck size={14} className="text-[#E87722] mt-0.5"/>Available <strong>{RENTAL_REGION.short}</strong></div>
-            <div className="text-sm flex items-start gap-2" style={{ color: '#0B1A46' }}><Icons.Wrench size={14} className="text-[#E87722] mt-0.5"/><strong>Setup</strong> included, delivery and pick-up extra</div>
+            <div className="text-sm flex items-start gap-2" style={{ color: '#0B1A46' }}><Icons.Wrench size={14} className="text-[#E87722] mt-0.5"/><span>{quoteOnly ? <><strong>Setup</strong>, delivery and pick-up quoted separately</> : <><strong>Setup</strong> included, delivery and pick-up extra</>}</span></div>
             <div className="text-sm flex items-start gap-2" style={{ color: '#0B1A46' }}><Icons.Headphones size={14} className="text-[#E87722] mt-0.5"/><strong>Technical Support</strong> during rental</div>
           </div>
         </div>

@@ -63,7 +63,9 @@ export default async function CategoryPage(props) {
       '@type': 'ListItem',
       position: i + 1,
       url: `${BASE}/rental/${categorySlug}/${p.slug}`,
-      item: {
+      // Quote-only products publish no price, and a Product without offers is invalid for
+      // Google, so they are listed by name and URL only.
+      ...(!p.rates ? { name: `${p.brand} ${p.model}` } : { item: {
         '@type': 'Product',
         name: `${p.brand} ${p.model}`,
         brand: { '@type': 'Brand', name: p.brand },
@@ -81,7 +83,7 @@ export default async function CategoryPage(props) {
           availability: 'https://schema.org/InStock',
           seller: ORG_REF,
         },
-      },
+      } }),
     })),
   }
 
