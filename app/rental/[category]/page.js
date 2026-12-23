@@ -40,10 +40,26 @@ export default async function CategoryPage(props) {
   // Every product shown on this page, as { product, categorySlug }: the category's own,
   // then any cross-listed from elsewhere (e.g. the iMac on /rental/macbooks), which keep
   // their home category so cards and schema point at the one canonical product URL.
-  const listed = [
+  const all = [
     ...cat.products.map((product) => ({ product, categorySlug: params.category })),
     ...getCrossListedProducts(params.category).map((product) => ({ product, categorySlug: product.categorySlug })),
   ]
+  // Categories with `groups` show one headed grid per equipment type. Products no group
+  // names go in a last "More equipment" group, so a new product is never silently hidden.
+  const grouped = new Set(cat.groups?.flatMap((g) => g.slugs))
+  const groups = cat.groups ? [
+    ...cat.groups.map((g) => ({ name: g.name, items: g.slugs.map((slug) => all.find(({ product }) => product.slug === slug)).filter(Boolean) })),
+    { name: 'More equipment', items: all.filter(({ product }) => !grouped.has(product.slug)) },
+  ].filter((g) => g.items.length > 0) : null
+  // Schema positions and the enquiry form options follow the order shown on the page.
+  const listed = groups ? groups.flatMap((g) => g.items) : all
+  const productGrid = (items) => (
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      {items.map(({ product, categorySlug }) => (
+        <ProductCard key={`${categorySlug}/${product.slug}`} product={product} categorySlug={categorySlug}/>
+      ))}
+    </div>
+  )
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -152,11 +168,23 @@ export default async function CategoryPage(props) {
                 <Link href="/rental" className="filter-pill-light" style={{ background: '#E87722', borderColor: '#E87722', color: '#ffffff' }}>All Categories</Link>
               </div>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {listed.map(({ product, categorySlug }) => (
-                <ProductCard key={`${categorySlug}/${product.slug}`} product={product} categorySlug={categorySlug}/>
-              ))}
-            </div>
+            {groups ? (
+              <>
+                <nav aria-label="Equipment types" className="flex flex-wrap gap-2 mb-10">
+                  {groups.map((g) => (
+                    <a key={g.name} href={`#${headingId(g.name)}`} className="filter-pill-light min-h-[44px]">{g.name} ({g.items.length})</a>
+                  ))}
+                </nav>
+                <div className="space-y-14">
+                  {groups.map((g) => (
+                    <section key={g.name} aria-labelledby={headingId(g.name)}>
+                      <h2 id={headingId(g.name)} className="scroll-mt-28 text-2xl font-bold mb-5 pb-3" style={{ color: '#0B1A46', borderBottom: '2px solid #E87722' }}>{g.name}</h2>
+                      {productGrid(g.items)}
+                    </section>
+                  ))}
+                </div>
+              </>
+            ) : productGrid(listed)}
           </div>
         </section>
 
