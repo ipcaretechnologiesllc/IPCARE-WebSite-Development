@@ -879,7 +879,7 @@ function RentalTeaser() {
       <div className="max-w-[1400px] mx-auto">
         <div className="text-center mb-12 reveal">
           <h2 id="it-equipment-rental-uae-and-canada" className="text-4xl md:text-5xl font-bold heading-accent" style={{ color: '#0B1A46' }}>IT Equipment Rental, UAE & Canada</h2>
-          <p className="mt-5 max-w-2xl mx-auto" style={{ color: '#58595B' }}>Short-term or long-term, UAE and Canada, delivered, configured and collected. No procurement headaches, no hidden costs.</p>
+          <p className="mt-5 max-w-2xl mx-auto" style={{ color: '#58595B' }}>Short-term or long-term, UAE and Canada, configured by our engineers. Delivery and pick-up are quoted separately, so you see every cost up front.</p>
         </div>
         <div className="reveal">
           <RentalCircularGallery />
@@ -1208,7 +1208,7 @@ const FAQS = [
   },
   {
     q: 'Can I rent IT equipment from IP Care Technologies?',
-    a: 'Yes. IP Care offers short and long-term rental of laptops, tablets, networking gear, event WiFi equipment, CCTV, printers, servers, and testing equipment. Every order is delivered, configured, and collected by our team in the UAE and Canada. You can browse the rental catalogue online and request a quote for daily, weekly or monthly hire.',
+    a: 'Yes. IP Care offers short and long-term rental of laptops, tablets, networking gear, event WiFi equipment, CCTV, printers, servers, and testing equipment. Our engineers configure every order, and delivery and pick-up in the UAE and Canada are quoted separately. You can browse the rental catalogue online and request a quote for daily, weekly or monthly hire.',
   },
   {
     q: 'Is IP Care Technologies experienced in cybersecurity compliance?',
