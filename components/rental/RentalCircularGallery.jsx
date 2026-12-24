@@ -19,7 +19,7 @@ const CATEGORIES = [
   { name: 'iPads & Tablets',       spec: 'iPad Pro, Samsung Tab',        icon: Tablet,  img: '/images/home/rental-tablets.webp',                              href: '/rental/tablets-ipads' },
   { name: 'Printers & Peripherals',spec: 'Mono / Colour / MFP',          icon: Printer, img: '/Rental/rental-printers.jpg',                                   href: '/rental/printers' },
   { name: 'Event WiFi & Routers',  spec: 'High-density access points',   icon: Wifi,    img: '/Rental/rental-event-wifi.webp',                                href: '/rental/event-wifi' },
-  { name: 'Networking Equipment',  spec: 'Switches, firewalls, routers', icon: Network, img: '/Rental/category-networking-equipment.webp',                     href: '/rental/networking' },
+  { name: 'Networking Equipment',  spec: 'Switches, firewalls, routers', icon: Network, img: '/Rental/category-networking-equipment-v2-4x3.webp',              href: '/rental/networking' },
   { name: 'CCTV & Security',       spec: 'Cameras, NVR, screening',      icon: Cctv,    img: '/Rental/category-cctv-security.webp',                           href: '/rental/cctv' },
   { name: 'Testing Equipment',     spec: 'Fluke DSX 5000, OTDR, Splicer',icon: Wrench,  img: '/Rental/category-testing-equipment.webp',                       href: '/rental/testing-equipment' },
   { name: 'Servers & Data',        spec: 'Dell, HPE, Supermicro',        icon: Server,  img: '/Rental/servers-data.webp',                                     href: '/rental/servers' },
