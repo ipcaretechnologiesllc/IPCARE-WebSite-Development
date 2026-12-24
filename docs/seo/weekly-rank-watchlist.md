@@ -61,6 +61,24 @@ service page with six packages. `/event-it/event-wifi` was merged into it. Do no
 Both event WiFi queries had already slipped before this change (from 5.1 and 7.5 in November), and the
 control `/rental/macbooks` slipped too (8.7 to 15.5), so do not blame the split for that drop.
 
+## Cybersecurity menu and firewall page (live 2026-12-24)
+
+The top menu item changed from "Cyber Advisory" (`/cybersecurity-advisory`) to "Cybersecurity"
+(`/services/cybersecurity`), both hubs gained a "which one do you need" block, and
+`/services/cybersecurity/firewall` is new. Titles and H1s of the two hubs did not change. Baseline
+window here is 2026-09-22 to 2026-12-21. First comparison: 2027-01-14 (three weeks).
+
+| Page | Baseline | Watch |
+|---|---|---|
+| `/cybersecurity-advisory` | 24.8 (1,341), 0 clicks | **Must hold:** "zero trust dubai" 13.1, "zero trust uae" 16.5, "cyber security services in dubai" 21.8 |
+| `/services/cybersecurity` | 56.5 (326), 0 clicks | Should rise, as it gained the top-menu link |
+| `/services/cybersecurity/firewall` | New | Indexed; "fortigate firewall in dubai" (about 73, shown with a rental page), "fortinet firewall in dubai", "firewall installation dubai" |
+| `/cybersecurity-advisory/knowledge-base/check-point-r82-upgrade-playbook` | 7.2 (4,394), 28 clicks | **Must hold.** Kept as a neutral guide; Check Point is not offered as a service |
+
+- If "zero trust dubai" falls by 5 or more places, point the top menu item back to the advisory page first.
+- Enquiries matter more than position. Baseline since 2026-10-05: 3 phone or WhatsApp clicks from the
+  `/services/cybersecurity` pages, none from the advisory pages.
+
 ## Service pages and the advisory hub
 
 | Page | Queries to watch (baseline position) |

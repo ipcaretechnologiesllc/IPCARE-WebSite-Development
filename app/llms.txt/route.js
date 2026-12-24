@@ -30,6 +30,7 @@ IP Care Technologies provides end-to-end IT services for organizations of all si
 - [Managed IT Services](${BASE}/services/managed-it): Help desk, server/network management, SLA-backed support in Dubai and Abu Dhabi
 - [IT Consulting](${BASE}/services/it-consulting): Technology strategy, IT assessment, digital transformation
 - [Cybersecurity Services](${BASE}/services/cybersecurity): Endpoint protection, email security, incident response, security assessments
+- [Firewall Services UAE](${BASE}/services/cybersecurity/firewall): Supply, installation, migration, rule clean-up and support for Fortinet FortiGate, Palo Alto Networks and Sophos firewalls
 - [Cybersecurity Advisory](${BASE}/cybersecurity-advisory): NESA compliance, Zero Trust advisory, privileged access management
 - [Canada Cybersecurity Delivery Track Record](${BASE}/cybersecurity-advisory/track-record): Anonymized Palo Alto, Prisma Access/SASE, Panorama-to-Strata Cloud Manager, Prisma AIRS and IT/OT segmentation engagements for enterprise and government clients in Canada
 - [Cybersecurity Knowledge Base](${BASE}/cybersecurity-advisory/knowledge-base): Vendor-current engineering guides on Palo Alto, Fortinet, Zero Trust, SASE and security automation

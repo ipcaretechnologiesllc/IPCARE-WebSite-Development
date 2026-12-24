@@ -239,6 +239,12 @@ export default async function CategoryPage(props) {
                   {s.body.map((p, i) => (
                     <p key={i} className="leading-relaxed mb-4" style={{ color: '#58595B' }}>{p}</p>
                   ))}
+                  {s.link && (
+                    <p className="leading-relaxed mb-4" style={{ color: '#58595B' }}>
+                      {s.link.text}{' '}
+                      <Link href={s.link.href} className="font-semibold underline underline-offset-4" style={{ color: '#0B1A46' }}>{s.link.label}</Link>.
+                    </p>
+                  )}
                   {s.table && (
                     <div className="overflow-x-auto mt-6 rounded-lg" style={{ border: '1px solid #E2E6EE' }}>
                       <table className="w-full min-w-[640px] text-sm text-left">

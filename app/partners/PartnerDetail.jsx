@@ -8,6 +8,7 @@ const DETAIL = [
     name: 'Palo Alto Networks',
     body: 'We design and deploy Prisma Access for secure remote and branch connectivity, and build XSIAM automation and SOAR playbooks for security operations teams. Firewalls from the PA series are also available on short-term rental for projects and events.',
     links: [
+      ['Firewall services', '/services/cybersecurity/firewall'],
       ['Prisma Access HA design patterns', '/cybersecurity-advisory/knowledge-base/prisma-access-ha-design-patterns'],
       ['XSIAM automation playbooks', '/cybersecurity-advisory/knowledge-base/palo-alto-xsiam-automation-playbooks'],
     ],
@@ -16,6 +17,7 @@ const DETAIL = [
     name: 'Fortinet',
     body: 'We deploy FortiGate firewalls, FortiSASE and the wider Security Fabric for enterprise and event networks, and integrate FortiAnalyzer and FortiSIEM for logging and detection. FortiGate units are part of our rental fleet for temporary sites.',
     links: [
+      ['Firewall services', '/services/cybersecurity/firewall'],
       ['FortiAnalyzer and FortiSIEM integration', '/cybersecurity-advisory/knowledge-base/fortianalyzer-fortisiem-integration'],
       ['Networking equipment rental', '/rental/networking'],
     ],
