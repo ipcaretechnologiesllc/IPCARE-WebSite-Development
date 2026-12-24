@@ -50,7 +50,7 @@ IP Care Technologies provides end-to-end IT services for organizations of all si
 - [Case Studies](${BASE}/case-studies): Index of every IP Care case study — enterprise ICT and ELV delivery, major-event IT, and cybersecurity incident response
 - [IT Equipment Rental](${BASE}/rental): Short and long-term rental of laptops, servers, networking, and AV equipment
 - [Event IT](${BASE}/event-it): On-site IT support and equipment for events
-- [Partners](${BASE}/partners): Technology partners and vendor relationships
+- [Partners](${BASE}/partners): The technology brands IP Care works with and the work done with each
 - [Blog](${BASE}/blog): IT and cybersecurity articles
 - [About](${BASE}/about) | [Careers](${BASE}/careers) | [Contact](${BASE}/contact)
 

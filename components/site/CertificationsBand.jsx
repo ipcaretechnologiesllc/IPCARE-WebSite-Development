@@ -4,11 +4,11 @@ const UAE_CREDENTIALS = [
   { icon: ShieldCheck, label: 'ADMCC-Certified',    sub: 'ELV & Security Systems, Abu Dhabi' },
   { icon: Lock,        label: 'NESA / UAE IAS',      sub: 'Compliance-Aligned Delivery' },
   { icon: Award,       label: 'ISO 27001',            sub: 'Aligned Security Practices' },
-  { icon: BadgeCheck,  label: 'Microsoft',            sub: 'Certified Partner' },
-  { icon: BadgeCheck,  label: 'AWS',                  sub: 'Certified Partner' },
-  { icon: BadgeCheck,  label: 'Palo Alto Networks',   sub: 'Certified Partner' },
-  { icon: BadgeCheck,  label: 'Cisco',                sub: 'Certified Partner' },
-  { icon: BadgeCheck,  label: 'Fortinet',             sub: 'Certified Partner' },
+  { icon: BadgeCheck,  label: 'Microsoft',            sub: 'Microsoft 365 & Azure' },
+  { icon: BadgeCheck,  label: 'AWS',                  sub: 'Cloud Deployment & Support' },
+  { icon: BadgeCheck,  label: 'Palo Alto Networks',   sub: 'Network Security' },
+  { icon: BadgeCheck,  label: 'Cisco',                sub: 'Networking & Infrastructure' },
+  { icon: BadgeCheck,  label: 'Fortinet',             sub: 'Firewall & SASE' },
 ]
 
 const CANADA_CREDENTIALS = [
@@ -26,11 +26,11 @@ const DUBAI_CREDENTIALS = [
   { icon: Lock,        label: 'UAE PDPL-Aligned',      sub: 'Data Protection Compliance' },
   { icon: ShieldCheck, label: 'NESA / UAE IAS',         sub: 'Compliance-Aligned Delivery' },
   { icon: Award,       label: 'ISO 27001',              sub: 'Aligned Security Practices' },
-  { icon: BadgeCheck,  label: 'Microsoft',              sub: 'Certified Partner' },
-  { icon: BadgeCheck,  label: 'AWS',                    sub: 'Certified Partner' },
-  { icon: BadgeCheck,  label: 'Palo Alto Networks',     sub: 'Certified Partner' },
-  { icon: BadgeCheck,  label: 'Cisco',                  sub: 'Certified Partner' },
-  { icon: BadgeCheck,  label: 'Fortinet',               sub: 'Certified Partner' },
+  { icon: BadgeCheck,  label: 'Microsoft',              sub: 'Microsoft 365 & Azure' },
+  { icon: BadgeCheck,  label: 'AWS',                    sub: 'Cloud Deployment & Support' },
+  { icon: BadgeCheck,  label: 'Palo Alto Networks',     sub: 'Network Security' },
+  { icon: BadgeCheck,  label: 'Cisco',                  sub: 'Networking & Infrastructure' },
+  { icon: BadgeCheck,  label: 'Fortinet',               sub: 'Firewall & SASE' },
 ]
 
 // Capability tiles for digital-solutions cluster pages (UAE).
@@ -119,7 +119,7 @@ export default function CertificationsBand({ region, menuGroup }) {
             className="uppercase"
             style={{ fontSize: '11px', fontWeight: 700, color: '#E87722', letterSpacing: '3px', marginBottom: '12px' }}
           >
-            Certifications &amp; Compliance
+            Certifications, Compliance &amp; Technology
           </p>
           <h2 id="credentials-behind-every-engagement"
             className="section-title section-title-white"
