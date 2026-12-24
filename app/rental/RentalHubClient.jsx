@@ -38,7 +38,7 @@ const CATEGORY_PHOTOS = {
   'tablets-ipads':     'https://images.unsplash.com/photo-1561154464-82e9adf32764',
   'printers':          '/Rental/rental-printers.jpg',
   'event-wifi':        '/Rental/rental-event-wifi.webp',
-  'networking':        '/Rental/category-networking-equipment.webp',
+  'networking':        '/Rental/category-networking-equipment-v2.webp',
   'cctv':              '/Rental/category-cctv-security.webp',
   'testing-equipment': '/Rental/category-testing-equipment.webp',
   'servers':           '/Rental/servers-data.webp',
@@ -171,8 +171,7 @@ export default function RentalHubClient({ localSection = null }) {
                 {/* Content area */}
                 <div className="flex flex-col items-center text-center" style={{ padding: '20px 24px 24px' }}>
                   <div
-                    className="w-12 h-12 rounded-xl flex items-center justify-center mb-3 transition-colors duration-300 group-hover:bg-[#E87722]"
-                    style={{ background: 'rgba(232,119,34,0.10)' }}
+                    className="w-12 h-12 rounded-xl flex items-center justify-center mb-3 bg-[#E87722]/10 transition-colors duration-300 group-hover:bg-[#E87722]"
                   >
                     <Ic
                       name={c.icon}
