@@ -22,7 +22,7 @@ export async function generateMetadata(props) {
 
   // Pull the event's own hero image for the og:image - the `events` array
   // (already imported below for the page component) holds per-event img paths.
-  // Fall back to the site default if the slug is a service sub-page (event-wifi etc.)
+  // Fall back to the site default if the slug is a service sub-page (event-cctv etc.)
   // that has no matching entry in the events portfolio array.
   const event = (events || []).find((e) => e.slug === params.slug)
   const BASE = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.ipcare.ae'
@@ -56,15 +56,15 @@ export default async function EventSubPage(props) {
   if (!sub) notFound()
 
   // Look up the matching event in the events array so we can render its hero
-  // image alongside the case study content. Service sub-pages (event-wifi,
-  // temporary-data-centres, event-cctv) will not match - that's expected.
+  // image alongside the case study content. Service sub-pages
+  // (temporary-data-centres, event-cctv) will not match - that's expected.
   const event = (events || []).find((e) => e.slug === params.slug)
 
   // Related = other event services
   const relatedServices = eventServices
     .filter((s) => s.slug !== params.slug && ['event-wifi', 'temporary-data-centres', 'event-cctv'].includes(s.slug))
     .slice(0, 3)
-    .map((s) => ({ slug: `event-it/${s.slug}`, href: `/event-it/${s.slug}`, name: s.name, short: s.short, icon: s.icon }))
+    .map((s) => ({ slug: `event-it/${s.slug}`, href: s.href || `/event-it/${s.slug}`, name: s.name, short: s.short, icon: s.icon }))
 
   // A concert case study also links to the next concert case study in the list (wrapping
   // round), so each one is reachable from a sibling and not only from the /event-it hub.

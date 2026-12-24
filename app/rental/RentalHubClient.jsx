@@ -37,7 +37,7 @@ const CATEGORY_PHOTOS = {
   'laptops-desktops':  'https://images.unsplash.com/photo-1496181133206-80ce9b88a853',
   'tablets-ipads':     'https://images.unsplash.com/photo-1561154464-82e9adf32764',
   'printers':          '/Rental/rental-printers.jpg',
-  'event-wifi':        '/Rental/rental-event-wifi.webp',
+  'event-wifi':        '/images/event-it/event-wifi-section.webp',
   'networking':        '/Rental/category-networking-equipment-v2.webp',
   'cctv':              '/Rental/category-cctv-security.webp',
   'testing-equipment': '/Rental/category-testing-equipment.webp',
@@ -49,7 +49,7 @@ const CATEGORY_ALT = {
   'laptops-desktops':  'Laptop rental UAE, IP Care Technologies',
   'tablets-ipads':     'iPad and tablet rental UAE, IP Care Technologies',
   'printers':          'Printer rental UAE, IP Care Technologies',
-  'event-wifi':        'Event WiFi and router rental UAE, IP Care Technologies',
+  'event-wifi':        'WiFi access point on a stand in an event hall, event WiFi rental UAE',
   'networking':        'Networking equipment rental UAE, IP Care Technologies',
   'cctv':              'CCTV and security camera rental UAE, IP Care Technologies',
   'testing-equipment': 'Cable and fibre testing equipment rental UAE, IP Care Technologies',
@@ -186,7 +186,7 @@ export default function RentalHubClient({ localSection = null }) {
                     {c.name}
                   </h3>
                   <span className="mono uppercase rental-category-card__pill">
-                    {c.products.length} Items
+                    {c.packages ? `${c.packages.length} Packages` : `${c.products.length} Items`}
                   </span>
                   <div
                     className="mt-3 flex items-center gap-1 text-sm font-semibold opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-300"

@@ -187,7 +187,7 @@ export default function Header() {
 
   const eventITSubItems = [
     { label: 'Major Events Portfolio',     href: '/event-it/portfolio' },
-    { label: 'High-Density Event WiFi',    href: '/event-it/event-wifi' },
+    { label: 'Event WiFi',                 href: '/rental/event-wifi' },
     { label: 'Temporary Data Centres',     href: '/event-it/temporary-data-centres' },
     { label: 'Event CCTV & Security',      href: '/event-it/event-cctv' },
   ]
@@ -621,7 +621,7 @@ export default function Header() {
                 </div>
                 <ul className="ml-7 space-y-1.5 border-l pl-3" style={{ borderColor: '#E5E7EB' }}>
                   <li><Link href="/event-it/portfolio"              onClick={closeAll} className="text-[#4B5563] text-[12px] hover:text-[#E87722] transition-colors block">Major Events Portfolio</Link></li>
-                  <li><Link href="/event-it/event-wifi"             onClick={closeAll} className="text-[#4B5563] text-[12px] hover:text-[#E87722] transition-colors block">High-Density Event WiFi</Link></li>
+                  <li><Link href="/rental/event-wifi"               onClick={closeAll} className="text-[#4B5563] text-[12px] hover:text-[#E87722] transition-colors block">Event WiFi</Link></li>
                   <li><Link href="/event-it/temporary-data-centres" onClick={closeAll} className="text-[#4B5563] text-[12px] hover:text-[#E87722] transition-colors block">Temporary Data Centres</Link></li>
                   <li><Link href="/event-it/event-cctv"             onClick={closeAll} className="text-[#4B5563] text-[12px] hover:text-[#E87722] transition-colors block">Event CCTV & Security</Link></li>
                 </ul>

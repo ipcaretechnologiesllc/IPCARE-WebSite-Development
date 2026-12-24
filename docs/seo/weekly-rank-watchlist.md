@@ -35,7 +35,7 @@ xsiam?") already rank 1-7 and are not the goal; do not rewrite sections for them
 | `/rental/laptops-desktops` (avg 24.0) | "rent laptop" 33.9, "laptop hire" 24.1, "laptop at rent" 40.5, "cheap laptop rentals" 24.8, "laptop rental dubai" 23.2 (hub ranks 42.8 for it), "laptop rental" 17.9 |
 | `/rental/tablets-ipads` (avg 14.2) | "ipad rental" 15.2, "ipad hire" 18.5, "ipad rental dubai" 6.9, "rent ipad abu dhabi" 5.2, "rent ipad oman" 8.0, "rent ipad doha" 11.5, "rent 4g ipad" 8.5, "giant ipad hire" 36.3 |
 | `/rental/printers` (avg 31.7) | "printer rental in abu dhabi" 48.2, "printers for rent" 47.2, "rent printer" 48.9, "photocopier rental in abu dhabi" 63.9, "laser printer rental" 11.0, "color printer rental" 12.1 |
-| `/rental/event-wifi` (avg 19.5) | "event wifi rental uae" 5.1, "event wifi rental dubai" 7.5 (0 clicks), "temporary wifi for events" 35.8, "wifi hire" 21.5, "wifi rental dubai" 22.5, "access point rental" 14.9 |
+| `/rental/event-wifi` (avg 19.5) | "event wifi rental uae" 5.1, "event wifi rental dubai" 7.5 (0 clicks), "temporary wifi for events" 35.8, "wifi hire" 21.5, "wifi rental dubai" 22.5. **Rebuilt, live 2026-12-24**, see "Event WiFi and Networking split" below |
 | `/rental/testing-equipment` (avg 18.3, tiny) | "fluke tester rental" 11.8, "fiber tester rental" 23.0 |
 | `/rental/testing-equipment/fluke-dsx-5000` | "rent fluke network tester" 40.6 (58; 196 per 90d), "fluke tester rental" 23.9, "fluke network tester rental" 26.0, "fluke rental" 30.0. **Must hold:** "dsx-5000" 4.8, "fluke dsx-5000" 5.3, "cable certifier rental" 4.5 (the title lost the word "Certifier") |
 | `/rental/testing-equipment/fiber-splicing-machine` | "rent fusion splicer" 32.6, "fusion splicer rental" 29.9, "splicing machine for rent" 30.4, "rent fiber splicer" 32.0, "fusion splicer hire" 31.8, "fibre splicer hire" 43.8 |
@@ -45,6 +45,21 @@ xsiam?") already rank 1-7 and are not the goal; do not rewrite sections for them
 **Controls (not changed, compare against them):** `/rental/macbooks` (avg 8.7), the `/rental` hub
 (avg 33.8) and `/services/managed-it/abu-dhabi`. If the controls move the same way as the changed
 pages, the cause is the whole site or Google, not our edit.
+
+## Event WiFi and Networking split (live 2026-12-24)
+
+Every WiFi device moved from `/rental/event-wifi` to `/rental/networking`, and Event WiFi became a
+service page with six packages. `/event-it/event-wifi` was merged into it. Do not judge it before
+2027-01-14 (three weeks). Baseline is UAE, 2026-11-24 to 2026-12-21, before the change.
+
+| Page | Baseline | Queries to watch |
+|---|---|---|
+| `/rental/event-wifi` | 512 impressions, avg 27.9 | "event wifi rental uae" 13.9, "event wifi rental dubai" 18.9, "temporary wifi for events", "temporary internet access for events" (31 over 90 days), "mifi router hire" (29 over 90 days) |
+| `/rental/networking` | avg 64 | "access point rental" should move here (it ranked 16.8 on event-wifi and 51 here over 90 days) |
+| `/rental/networking/ruckus-r770-wifi7` | 119 impressions over 90 days, avg 10.8, at the old address | **Must hold** after the redirect; a dip of a few weeks is normal |
+
+Both event WiFi queries had already slipped before this change (from 5.1 and 7.5 in November), and the
+control `/rental/macbooks` slipped too (8.7 to 15.5), so do not blame the split for that drop.
 
 ## Service pages and the advisory hub
 

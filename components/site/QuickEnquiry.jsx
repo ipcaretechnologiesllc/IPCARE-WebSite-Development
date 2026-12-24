@@ -82,6 +82,16 @@ const QTY_OPTIONS = ['1–5', '6–20', '21–50', '50+']
 const PERIOD_OPTIONS = ['1 day', '2–3 days', '1 week', '1 month+']
 const START_OPTIONS = ['This week', 'Next week', 'Later']
 const NOT_SURE = 'Mix / Not sure'
+// Default rental wording. A category can override any of it with `enquiry` in
+// lib/rental-data.js (event WiFi asks for event type and guests, not equipment and quantity).
+const RENTAL_LABELS = {
+  itemLabel: 'Equipment',
+  itemPlaceholder: 'Select equipment',
+  qtyLabel: 'Quantity',
+  qtyOptions: QTY_OPTIONS,
+  periodLabel: 'Rental Period',
+  notesPlaceholder: 'e.g. delivery location, specs, exact dates',
+}
 
 function Chips({ label, options, value, onChange }) {
   return (
@@ -110,9 +120,10 @@ function Chips({ label, options, value, onChange }) {
 
 // Rental props: `equipment` (product page: the item is fixed and shown, not picked) or
 // `equipmentOptions` (category page: a dropdown of that category's products).
-export default function QuickEnquiry({ source = 'homepage', variant = 'general', context = '', defaultService = '', equipment = '', equipmentOptions = [], sectionStyle }) {
+export default function QuickEnquiry({ source = 'homepage', variant = 'general', context = '', defaultService = '', equipment = '', equipmentOptions = [], labels, sectionStyle }) {
   const v = VARIANTS[variant] || VARIANTS.general
   const rental = variant === 'rental'
+  const l = { ...RENTAL_LABELS, ...labels }
   const [form, setForm] = useState({ name: '', phone: '', service: defaultService, need: '', item: '', qty: '', period: '', start: '' })
   const pick = (key) => (val) => setForm(f => ({ ...f, [key]: val }))
   const [submitting, setSubmitting] = useState(false)
@@ -148,9 +159,9 @@ export default function QuickEnquiry({ source = 'homepage', variant = 'general',
           message: rental
             ? [
                 ...[
-                  ['Equipment', equipment || form.item],
-                  ['Quantity', form.qty],
-                  ['Rental period', form.period],
+                  [l.itemLabel, equipment || form.item],
+                  [l.qtyLabel, form.qty],
+                  [l.periodLabel, form.period],
                   ['Needed from', form.start],
                   ['Notes', form.need.trim()],
                 ].filter(([, val]) => val).map(([k, val]) => `${k}: ${val}`),
@@ -264,25 +275,25 @@ export default function QuickEnquiry({ source = 'homepage', variant = 'general',
                     </div>
                   ) : equipmentOptions.length > 0 && (
                     <div>
-                      <Label htmlFor="qe-item">Equipment</Label>
+                      <Label htmlFor="qe-item">{l.itemLabel}</Label>
                       <select
                         id="qe-item" name="item" toolparamdescription="Equipment the quote is for" value={form.item} onChange={e => pick('item')(e.target.value)}
                         className={inputClass} style={{ ...inputStyle, color: form.item ? '#0B1A46' : '#6B7280' }}
                       >
-                        <option value="">Select equipment</option>
+                        <option value="">{l.itemPlaceholder}</option>
                         {equipmentOptions.map(o => <option key={o} value={o} style={{ color: '#0B1A46' }}>{o}</option>)}
                         <option value={NOT_SURE} style={{ color: '#0B1A46' }}>{NOT_SURE}</option>
                       </select>
                     </div>
                   )}
-                  <Chips label="Quantity" options={QTY_OPTIONS} value={form.qty} onChange={pick('qty')} />
-                  <Chips label="Rental Period" options={PERIOD_OPTIONS} value={form.period} onChange={pick('period')} />
+                  <Chips label={l.qtyLabel} options={l.qtyOptions} value={form.qty} onChange={pick('qty')} />
+                  <Chips label={l.periodLabel} options={PERIOD_OPTIONS} value={form.period} onChange={pick('period')} />
                   <Chips label="Needed From" options={START_OPTIONS} value={form.start} onChange={pick('start')} />
                   <div>
                     <Label htmlFor="qe-need">Anything Else? (Optional)</Label>
                     <input
                       id="qe-need" type="text" name="need" toolparamdescription="Optional details: delivery location, specifications or exact dates" maxLength={300}
-                      placeholder="e.g. delivery location, specs, exact dates"
+                      placeholder={l.notesPlaceholder}
                       value={form.need} onChange={e => pick('need')(e.target.value)}
                       className={inputClass} style={inputStyle}
                     />

@@ -6,9 +6,10 @@ import Footer from '@/components/site/Footer'
 import ProductCard from '@/components/rental/ProductCard'
 import SecurityAddOnsCard from '@/components/rental/SecurityAddOnsCard'
 import QuickEnquiry from '@/components/site/QuickEnquiry'
+import { PackageGrid, ServiceSteps } from '@/components/rental/ServicePackages'
 import { getCategory, getAllCategorySlugs, getCrossListedProducts, UNBRANDED } from '@/lib/rental-data'
 import { RENTAL_REGION } from '@/lib/seo-region'
-import { ORG_REF, schemaImage } from '@/lib/schema'
+import { ORG_REF, schemaImage, serviceCountries } from '@/lib/schema'
 import { OG_IMAGES } from '@/lib/og'
 import { headingId } from '@/lib/heading-id'
 
@@ -49,7 +50,7 @@ export default async function CategoryPage(props) {
   // names go in a last "More equipment" group, so a new product is never silently hidden.
   const grouped = new Set(cat.groups?.flatMap((g) => g.slugs))
   const groups = cat.groups ? [
-    ...cat.groups.map((g) => ({ name: g.name, items: g.slugs.map((slug) => all.find(({ product }) => product.slug === slug)).filter(Boolean) })),
+    ...cat.groups.map((g) => ({ name: g.name, note: g.note, items: g.slugs.map((slug) => all.find(({ product }) => product.slug === slug)).filter(Boolean) })),
     { name: 'More equipment', items: all.filter(({ product }) => !grouped.has(product.slug)) },
   ].filter((g) => g.items.length > 0) : null
   // Schema positions and the enquiry form options follow the order shown on the page.
@@ -72,7 +73,26 @@ export default async function CategoryPage(props) {
       { '@type': 'ListItem', position: 3, name: cat.name, item: BASE + `/rental/${params.category}` },
     ],
   }
-  const itemListSchema = {
+  // A category with `packages` (event WiFi) sells a service, not devices: it publishes a
+  // Service with its packages and no price, because every package is quoted per event.
+  const listingSchema = cat.packages ? {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: `${cat.h1 || cat.name}, ${RENTAL_REGION.short}`,
+    serviceType: `${cat.name} rental`,
+    description: cat.description,
+    url: `${BASE}/rental/${params.category}`,
+    provider: ORG_REF,
+    areaServed: serviceCountries(),
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: `${cat.name} packages by event type`,
+      itemListElement: cat.packages.map((p) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: `${cat.name}: ${p.name}`, description: `${p.bestFor}. ${p.includes.join('. ')}.` },
+      })),
+    },
+  } : {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: `${cat.name} for rent in ${RENTAL_REGION.short}`,
@@ -122,7 +142,7 @@ export default async function CategoryPage(props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(listingSchema) }} />
       {faqSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />}
       <Header />
       <main id="main-content">
@@ -162,8 +182,10 @@ export default async function CategoryPage(props) {
           </div>
         </section>
 
+        {cat.packages && <PackageGrid cat={cat} />}
+
         {/* Products */}
-        <section className="pb-14 px-6" style={{ background: '#F4F6FA', paddingTop: '56px' }}>
+        {!cat.packages && <section className="pb-14 px-6" style={{ background: '#F4F6FA', paddingTop: '56px' }}>
           <div className="max-w-[1400px] mx-auto">
             <div className="flex items-center justify-between mb-8">
               <div className="mono text-xs" style={{ color: '#58595B' }}>{listed.length} products</div>
@@ -182,6 +204,12 @@ export default async function CategoryPage(props) {
                   {groups.map((g) => (
                     <section key={g.name} aria-labelledby={headingId(g.name)}>
                       <h2 id={headingId(g.name)} className="scroll-mt-28 text-2xl font-bold mb-5 pb-3" style={{ color: '#0B1A46', borderBottom: '2px solid #E87722' }}>{g.name}</h2>
+                      {g.note && (
+                        <p className="mb-5" style={{ color: '#58595B' }}>
+                          {g.note.text}{' '}
+                          <Link href={g.note.href} className="font-semibold underline underline-offset-2 hover:text-[#B4530F]" style={{ color: '#0B1A46' }}>{g.note.label}</Link>
+                        </p>
+                      )}
                       {productGrid(g.items)}
                     </section>
                   ))}
@@ -189,11 +217,13 @@ export default async function CategoryPage(props) {
               </>
             ) : productGrid(listed)}
           </div>
-        </section>
+        </section>}
 
         {/* Call-back form for visitors who'd rather describe the job than build a quote cart.
             Rental category pages are the site's main organic entry point. */}
-        <QuickEnquiry variant="rental" source="rental-category" context={cat.name} equipmentOptions={[...new Set(listed.map(({ product }) => `${product.brand} ${product.model}`))]} sectionStyle={{ paddingTop: 0, paddingBottom: '72px' }} />
+        <QuickEnquiry variant="rental" source="rental-category" context={cat.name} equipmentOptions={cat.packages ? cat.packages.map((p) => p.name) : [...new Set(listed.map(({ product }) => `${product.brand} ${product.model}`))]} labels={cat.enquiry} sectionStyle={{ paddingTop: 0, paddingBottom: '72px' }} />
+
+        <ServiceSteps cat={cat} />
 
         {/* Long-form category content — rendered only for categories that define it. */}
         {cat.content && (

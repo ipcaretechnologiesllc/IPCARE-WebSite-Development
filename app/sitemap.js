@@ -185,7 +185,7 @@ const INDUSTRY_DATES = {
 const RENTAL_LASTMOD = '2026-12-23'
 const rentalLastmod = (key) => [RENTAL_DATES[key], RENTAL_LASTMOD].filter(Boolean).sort().pop()
 const RENTAL_DATES = {
-  'event-wifi':                        '2026-11-15',
+  'event-wifi':                        '2026-12-24',
   'servers':                           '2026-10-12',
   'servers/dell-r740':                 '2026-10-12',
   'macbooks':                          '2026-10-12',
@@ -206,14 +206,16 @@ const RENTAL_DATES = {
   'laptops-desktops/hp-elitebook-845-g11':          '2026-10-13',
   'laptops-desktops/lenovo-thinkpad-x1-carbon':     '2026-10-13',
   'laptops-desktops/dell-optiplex-7020':            '2026-10-13',
-  'event-wifi/aruba-ap-635-wifi6e':                 '2026-10-13',
-  'event-wifi/unifi-u6-pro':                        '2026-10-14',
-  'event-wifi/unifi-uap-ac-pro':                    '2026-10-14',
-  'event-wifi/ruckus-r770-wifi7':                   '2026-10-13',
-  'event-wifi/unifi-e7':                            '2026-10-13',
-  'event-wifi/ubiquiti-udm-pro-max':                '2026-10-13',
-  'event-wifi/fortigate-200e':                      '2026-10-14',
-  'networking':                                     '2026-10-14',
+  'networking':                                     '2026-12-24',
+  // Moved from /rental/event-wifi/* 2026-12-24.
+  'networking/aruba-ap-635-wifi6e':                '2026-12-24',
+  'networking/unifi-u6-pro':                       '2026-12-24',
+  'networking/unifi-uap-ac-pro':                   '2026-12-24',
+  'networking/ruckus-r770-wifi7':                  '2026-12-24',
+  'networking/unifi-e7':                           '2026-12-24',
+  'networking/ubiquiti-udm-pro-max':               '2026-12-24',
+  'networking/fortiap-441k':                       '2026-12-24',
+  'networking/fortigate-200e':                     '2026-12-24',
   'networking/aruba-1930-48g':                      '2026-10-14',
   'networking/aruba-1930-24g':                      '2026-10-14',
   'networking/fortigate-300c':                      '2026-10-14',
@@ -317,7 +319,7 @@ export default async function sitemap() {
   // Previously this also looped over the raw `events` array, which emitted 4 slugs that exist
   // in the portfolio data but have no page route — causing live sitemap 404s. Removed that loop.
   // Lastmod: use the event's endDate when slug matches a portfolio event; fall back to service-page
-  // 2026-09-29 floor for service sub-pages (event-wifi, temporary-data-centres, event-cctv).
+  // 2026-09-29 floor for service sub-pages (temporary-data-centres, event-cctv).
   for (const slug of getAllEventSubSlugs() || []) {
     // event end dates predate the pages' last content edits (links/schema 2026-09-29; UFC and SuperCup rewrites 2026-10-07)
     const lastMod = [eventEndDateMap[slug], EVENT_PAGE_DATES[slug], '2026-09-29'].filter(Boolean).sort().pop()

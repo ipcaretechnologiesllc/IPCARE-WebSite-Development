@@ -55,7 +55,7 @@ const jsonLd = {
         { '@type': 'ListItem', position: 1,  name: 'Laptop & Desktop Rental',        url: 'https://www.ipcare.ae/rental/laptops-desktops' },
         { '@type': 'ListItem', position: 2,  name: 'iPad & Tablet Rental',           url: 'https://www.ipcare.ae/rental/tablets-ipads' },
         { '@type': 'ListItem', position: 3,  name: 'Printer & Peripheral Rental',    url: 'https://www.ipcare.ae/rental/printers' },
-        { '@type': 'ListItem', position: 4,  name: 'Event WiFi & Router Rental',     url: 'https://www.ipcare.ae/rental/event-wifi' },
+        { '@type': 'ListItem', position: 4,  name: 'Event WiFi Rental',    url: 'https://www.ipcare.ae/rental/event-wifi' },
         { '@type': 'ListItem', position: 5,  name: 'Networking Equipment Rental',    url: 'https://www.ipcare.ae/rental/networking' },
         { '@type': 'ListItem', position: 6,  name: 'CCTV & Security Rental',         url: 'https://www.ipcare.ae/rental/cctv' },
         { '@type': 'ListItem', position: 7,  name: 'Cable & Fibre Testing Equipment',url: 'https://www.ipcare.ae/rental/testing-equipment' },

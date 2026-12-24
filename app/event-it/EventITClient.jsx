@@ -222,9 +222,9 @@ function Services({ eventServices }) {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {eventServices.map((s, i) => {
-            const link = ['event-wifi', 'temporary-data-centres', 'event-cctv'].includes(s.slug)
+            const link = s.href || (['temporary-data-centres', 'event-cctv'].includes(s.slug)
               ? `/event-it/${s.slug}`
-              : '/#contact'
+              : '/#contact')
             return (
               <Link
                 key={s.slug}

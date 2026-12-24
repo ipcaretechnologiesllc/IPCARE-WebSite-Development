@@ -343,7 +343,7 @@ const nextConfig = {
       { source: '/rental/testing-equipment/keysight-n9914b',   destination: '/rental/testing-equipment', permanent: true },
       { source: '/rental/testing-equipment/ixia-perfectstorm-40', destination: '/rental/testing-equipment', permanent: true },
       { source: '/rental/testing-equipment/fluke-dsx-8000',    destination: '/rental/testing-equipment', permanent: true },
-      { source: '/rental/event-wifi/meraki-mr57',              destination: '/rental/event-wifi',         permanent: true },
+      { source: '/rental/event-wifi/meraki-mr57',              destination: '/rental/networking',         permanent: true },
       { source: '/rental/cctv/axis-p5676-le',                  destination: '/rental/cctv',                permanent: true },
       { source: '/rental/cctv/milestone-xprotect',            destination: '/rental/cctv',                permanent: true },
       { source: '/rental/cctv/flir-fc-644-id',                destination: '/rental/cctv',                permanent: true },
@@ -353,6 +353,17 @@ const nextConfig = {
       // 2026-11-16: dropped with the CCTV / printer lineup changes; Search Console still crawls them (404).
       { source: '/rental/cctv/dahua-nvr5864-4ks2',             destination: '/rental/cctv',                permanent: true },
       { source: '/rental/printers/canon-imagerunner-c5860i',   destination: '/rental/printers',            permanent: true },
+      // 2026-12-24: every WiFi device moved to Networking; /rental/event-wifi now sells the service.
+      { source: '/rental/event-wifi/aruba-ap-635-wifi6e',      destination: '/rental/networking/aruba-ap-635-wifi6e', permanent: true },
+      { source: '/rental/event-wifi/unifi-u6-pro',             destination: '/rental/networking/unifi-u6-pro', permanent: true },
+      { source: '/rental/event-wifi/unifi-uap-ac-pro',         destination: '/rental/networking/unifi-uap-ac-pro', permanent: true },
+      { source: '/rental/event-wifi/ruckus-r770-wifi7',        destination: '/rental/networking/ruckus-r770-wifi7', permanent: true },
+      { source: '/rental/event-wifi/unifi-e7',                 destination: '/rental/networking/unifi-e7', permanent: true },
+      { source: '/rental/event-wifi/ubiquiti-udm-pro-max',     destination: '/rental/networking/ubiquiti-udm-pro-max', permanent: true },
+      { source: '/rental/event-wifi/fortiap-441k',             destination: '/rental/networking/fortiap-441k', permanent: true },
+      { source: '/rental/event-wifi/fortigate-200e',           destination: '/rental/networking/fortigate-200e', permanent: true },
+      // ...and the Event IT page on the same subject (never indexed) was merged into it.
+      { source: '/event-it/event-wifi',                        destination: '/rental/event-wifi', permanent: true },
       // Networking switches renamed 2026-10-14: the old slugs named models we never stocked.
       { source: '/rental/networking/aruba-cx-6300m-48g',       destination: '/rental/networking/aruba-1930-48g', permanent: true },
       { source: '/rental/networking/cisco-c9300-48',           destination: '/rental/networking/aruba-1930-24g', permanent: true },

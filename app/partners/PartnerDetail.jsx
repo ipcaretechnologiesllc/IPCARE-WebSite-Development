@@ -48,7 +48,8 @@ const DETAIL = [
     name: 'HPE',
     body: 'HPE ProLiant servers and Aruba networking appear in both our project work and our rental fleet. Aruba access points carry many of our event WiFi deployments, and DL380 servers are available for proof-of-concept and migration projects.',
     links: [
-      ['Event WiFi rental', '/rental/event-wifi'],
+      ['Aruba access point and switch rental', '/rental/networking'],
+      ['Event WiFi packages', '/rental/event-wifi'],
       ['Server rental', '/rental/servers'],
     ],
   },

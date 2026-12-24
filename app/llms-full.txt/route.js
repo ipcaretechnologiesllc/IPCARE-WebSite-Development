@@ -70,7 +70,11 @@ function rentalSection(BASE) {
       const rates = [r.daily && `${aed(r.daily)}/day`, r.weekly && `${aed(r.weekly)}/week`, r.monthly && `${aed(r.monthly)}/month`].filter(Boolean).join(', ')
       return `- [${p.brand} ${p.model}](${BASE}/rental/${slug}/${p.slug}): ${(p.specs || []).join('; ')}${rates ? `. Rates: ${rates}` : '. Price on request'}`
     }).join('\n')
-    return [`### ${cat.name}`, `URL: ${BASE}/rental/${slug}`, text(cat.description), products].filter(Boolean).join('\n\n')
+    // Event WiFi is sold as packages quoted per event, so it has no products to list.
+    const packages = (cat.packages || []).map((p) =>
+      `- ${p.name}: ${p.bestFor}. ${p.includes.join('; ')}. Engineer on site during the event: ${p.engineer === 'included' ? 'included' : 'optional extra'}. Price on request`
+    ).join('\n')
+    return [`### ${cat.name}`, `URL: ${BASE}/rental/${slug}`, text(cat.description), products, packages].filter(Boolean).join('\n\n')
   }).join('\n\n')
 }
 
