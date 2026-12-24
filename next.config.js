@@ -70,7 +70,11 @@ const nextConfig = {
       },
       { source: "/images/:path*", headers: STATIC_MEDIA_CACHE },
       { source: "/events/:path*", headers: STATIC_MEDIA_CACHE },
-      { source: "/Rental/:path*", headers: STATIC_MEDIA_CACHE },
+      // Image files only. Next.js matches `source` case-insensitively, so "/Rental/:path*"
+      // also hit every /rental page and told browsers to keep its HTML for 30 days, which a
+      // Cloudflare purge cannot undo (fixed 2026-12-24). Check for this before adding a folder
+      // here that shares its name with a route.
+      { source: "/Rental/:file(.+\\.(?:webp|avif|jpg|jpeg|png|gif|svg))", headers: STATIC_MEDIA_CACHE },
       { source: "/Video/:path*",  headers: STATIC_MEDIA_CACHE },
       { source: "/icons/:path*",  headers: STATIC_MEDIA_CACHE },
     ];
