@@ -17,7 +17,7 @@ const BASE = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.ipcare.ae'
 // title now leads with "Cybersecurity Advisory", matching the H1, and keeps Zero Trust, SASE and
 // Dubai so "zero trust dubai" (pos 9.6) is not lost.
 const TITLE = 'Cybersecurity Advisory Dubai: Zero Trust & SASE | IP Care'
-const DESCRIPTION = uaeFocus('Zero Trust, ZTNA and SASE advisory in Dubai and across UAE and Canada from Palo Alto, Fortinet and Check Point certified engineers. Architecture, roadmap, migration.')
+const DESCRIPTION = uaeFocus('Zero Trust, ZTNA and SASE advisory in Dubai and across UAE and Canada from Palo Alto and Fortinet certified engineers. Architecture, roadmap, migration.')
 
 export const metadata = {
   title: TITLE,
@@ -60,7 +60,6 @@ const advisorySchema = {
     name: 'Platform Expertise',
     itemListElement: [
       'Palo Alto Networks, Prisma Access, Cortex, Strata, XSIAM',
-      'Check Point, Quantum, Harmony, CloudGuard, Infinity',
       'Fortinet, FortiGate, FortiEDR, FortiSASE, FortiAnalyzer',
       'Microsoft Azure, Defender, Sentinel, Entra ID, Purview',
       'AWS, GuardDuty, Security Hub, WAF, IAM Identity Center',

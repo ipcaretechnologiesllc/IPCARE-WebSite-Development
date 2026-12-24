@@ -32,7 +32,7 @@ IP Care Technologies provides end-to-end IT services for organizations of all si
 - [Cybersecurity Services](${BASE}/services/cybersecurity): Endpoint protection, email security, incident response, security assessments
 - [Cybersecurity Advisory](${BASE}/cybersecurity-advisory): NESA compliance, Zero Trust advisory, privileged access management
 - [Canada Cybersecurity Delivery Track Record](${BASE}/cybersecurity-advisory/track-record): Anonymized Palo Alto, Prisma Access/SASE, Panorama-to-Strata Cloud Manager, Prisma AIRS and IT/OT segmentation engagements for enterprise and government clients in Canada
-- [Cybersecurity Knowledge Base](${BASE}/cybersecurity-advisory/knowledge-base): Vendor-current engineering guides on Palo Alto, Check Point, Fortinet, Zero Trust, SASE and security automation
+- [Cybersecurity Knowledge Base](${BASE}/cybersecurity-advisory/knowledge-base): Vendor-current engineering guides on Palo Alto, Fortinet, Zero Trust, SASE and security automation
 - [Cloud Services](${BASE}/services/cloud): Cloud migration, Microsoft 365, Google Workspace, hybrid email
 - [Infrastructure Services](${BASE}/services/infrastructure): Data centre management, virtualization, hardware procurement
 - [ELV & Physical Security](${BASE}/services/elv): CCTV, access control, automatic gate barriers, audio/video intercom, public address systems

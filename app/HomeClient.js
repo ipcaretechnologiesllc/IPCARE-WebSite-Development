@@ -819,7 +819,7 @@ function Stats() {
 
 /* ---------------- Cyber Advisory Spotlight ---------------- */
 function CyberAdvisory() {
-  const vendors = ['Palo Alto Networks', 'Check Point', 'Fortinet', 'Zscaler']
+  const vendors = ['Palo Alto Networks', 'Fortinet', 'Zscaler']
   const stats = [
     { n: '15+ Years', l: 'Cybersecurity Practice' },
     { n: '100K+', l: 'Users Protected' },

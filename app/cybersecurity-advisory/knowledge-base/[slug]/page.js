@@ -181,7 +181,7 @@ export default async function KnowledgeBaseArticlePage(props) {
               <div>
                 <div className="font-bold" style={{ color: '#0B1A46' }}>{a.author}</div>
                 <p className="mt-1 text-sm leading-6" style={{ color: '#475467' }}>
-                  Engineering guidance from the IP Care Cyber Advisory practice (The Cyber Adviser) — vendor-current architecture, delivery and operations across Palo Alto, Check Point, Fortinet and multi-cloud for enterprise and government clients in the UAE, Canada and the wider GCC.
+                  Engineering guidance from the IP Care Cyber Advisory practice (The Cyber Adviser) — vendor-current architecture, delivery and operations across Palo Alto, Fortinet and multi-cloud for enterprise and government clients in the UAE, Canada and the wider GCC.
                 </p>
                 <Link href="/cybersecurity-advisory/track-record" className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold hover:underline" style={{ color: '#B95812' }}>
                   See our delivery track record <Icons.ArrowRight size={14} />

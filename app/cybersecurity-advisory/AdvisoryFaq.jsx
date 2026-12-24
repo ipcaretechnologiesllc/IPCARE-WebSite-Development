@@ -25,7 +25,7 @@ export const ADVISORY_FAQS = [
   },
   {
     q: 'Which security platforms do you work with?',
-    a: 'Palo Alto Networks, Check Point, Fortinet, Microsoft security (Defender, Sentinel, Entra ID, Purview), AWS, Google Cloud, Zscaler, CrowdStrike and Netskope. Advice is vendor-neutral where the choice is open, and platform-specific where you have already committed.',
+    a: 'Palo Alto Networks, Fortinet, Microsoft security (Defender, Sentinel, Entra ID, Purview), AWS, Google Cloud, Zscaler, CrowdStrike and Netskope. Advice is vendor-neutral where the choice is open, and platform-specific where you have already committed.',
   },
   {
     q: 'Do you offer virtual CISO or executive cybersecurity advisory?',

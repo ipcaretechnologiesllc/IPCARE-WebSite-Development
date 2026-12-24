@@ -59,7 +59,7 @@ const EVENT_PAGE_DATES = {
 
 const HUB_DATES = {
   '/':                                     '2026-12-16',
-  '/about':                                '2026-09-24',
+  '/about':                                '2026-12-24',  // Check Point removed
   '/services':                             '2026-09-23',
   '/portfolio':                            '2026-07-05',
   '/case-studies':                         '2026-12-16',
@@ -67,11 +67,11 @@ const HUB_DATES = {
   '/rental':                               '2026-12-23',  // delivery and pick-up shown as extra
   '/event-it':                             '2026-12-16',
   '/event-it/portfolio':                   '2026-12-16',
-  '/cybersecurity-advisory':               '2026-11-15',  // FAQ and managed-services links added
-  '/cybersecurity-advisory/knowledge-base':'2026-10-12',  // Harmony SASE guide added
+  '/cybersecurity-advisory':               '2026-12-24',  // services-or-advisory block, Check Point removed
+  '/cybersecurity-advisory/knowledge-base':'2026-12-24',  // Harmony SASE guide retired
   '/blog':                                 '2026-10-08',
   '/industries':                           '2026-09-23',  // description rewritten
-  '/partners':                             '2026-06-10',
+  '/partners':                             '2026-12-24',  // Check Point removed, firewall links added
   '/careers':                              '2026-09-23',
   '/contact':                              '2026-09-25',
   '/terms':                                '2026-04-21',
@@ -85,7 +85,7 @@ const ADVISORY_SUB_DATES = {
   'zero-trust':           '2026-09-29',
   'executive-advisory':   '2026-09-29',
   'security-automation':  '2026-09-29',
-  'sase':                 '2026-10-12',  // Check Point Harmony SASE added
+  'sase':                 '2026-12-24',  // Check Point Harmony SASE removed
   'track-record':         '2026-09-29',  // description rewritten
 }
 

@@ -382,6 +382,9 @@ const nextConfig = {
       // Search Console showed this longer slug for the R82 playbook returning 404 (2026-10-22).
       { source: '/cybersecurity-advisory/knowledge-base/check-point-r81-20-to-r82-upgrade-playbook',
         destination: '/cybersecurity-advisory/knowledge-base/check-point-r82-upgrade-playbook', permanent: true },
+      // Harmony SASE guide retired 2026-12-24: IP Care does not offer Check Point rollouts.
+      { source: '/cybersecurity-advisory/knowledge-base/check-point-harmony-sase-uae',
+        destination: '/cybersecurity-advisory/sase', permanent: true },
 
       // Malformed/artifact URLs (stray trailing "$"/"&", likely broken template links crawled from
       // an old page). No corresponding content — safety-net redirect to home.

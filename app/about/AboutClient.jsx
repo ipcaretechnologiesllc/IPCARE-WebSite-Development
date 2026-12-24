@@ -798,7 +798,7 @@ function Team() {
 ═══════════════════════════════════════════════ */
 const CERTS = [
   'Microsoft', 'AWS', 'Palo Alto Networks', 'Cisco', 'Fortinet',
-  'CommScope', 'Check Point', 'Zscaler', 'Huawei', 'Acronis',
+  'CommScope', 'Zscaler', 'Huawei', 'Acronis',
 ]
 
 function Certifications() {

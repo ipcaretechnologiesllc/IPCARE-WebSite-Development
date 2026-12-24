@@ -8,11 +8,11 @@ export const revalidate = 3600
 
 export const metadata = {
   title: 'Technology & Channel Partners: Microsoft, HPE, Palo Alto | IP Care',
-  description: 'IP Care Technologies partnerships across Microsoft, HPE, Palo Alto, Cisco, Fortinet, CrowdStrike, Check Point, Zscaler, Veeam and Acronis.',
+  description: 'IP Care Technologies partnerships across Microsoft, HPE, Palo Alto, Cisco, Fortinet, CrowdStrike, Zscaler, Veeam and Acronis.',
   alternates: { canonical: '/partners' },
   openGraph: {
     title: 'Technology & Channel Partners: Microsoft, HPE, Palo Alto | IP Care',
-    description: 'IP Care Technologies partnerships across Microsoft, HPE, Palo Alto, Cisco, Fortinet, CrowdStrike, Check Point, Zscaler, Veeam and Acronis.',
+    description: 'IP Care Technologies partnerships across Microsoft, HPE, Palo Alto, Cisco, Fortinet, CrowdStrike, Zscaler, Veeam and Acronis.',
     url: '/partners',
     type: 'website',
     images: OG_IMAGES,

@@ -13,14 +13,6 @@ const DETAIL = [
     ],
   },
   {
-    name: 'Check Point',
-    body: 'Our Check Point work covers Quantum gateway upgrades, Harmony SASE rollouts, CloudGuard and Infinity architecture. The R82 upgrade and Harmony SASE guides below describe how we plan and run those projects in the UAE.',
-    links: [
-      ['Check Point R82 upgrade playbook', '/cybersecurity-advisory/knowledge-base/check-point-r82-upgrade-playbook'],
-      ['Harmony SASE deployment in the UAE', '/cybersecurity-advisory/knowledge-base/check-point-harmony-sase-uae'],
-    ],
-  },
-  {
     name: 'Fortinet',
     body: 'We deploy FortiGate firewalls, FortiSASE and the wider Security Fabric for enterprise and event networks, and integrate FortiAnalyzer and FortiSIEM for logging and detection. FortiGate units are part of our rental fleet for temporary sites.',
     links: [

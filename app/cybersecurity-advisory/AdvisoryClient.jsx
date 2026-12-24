@@ -135,7 +135,7 @@ function Hero() {
             lineHeight: 1.75, margin: '0 0 36px',
           }}>
             Zero Trust architecture, SASE transformation, and cloud security delivered by
-            practitioners who have protected 100M+ users at enterprise scale.
+            practitioners who have protected 100K+ users at enterprise scale.
           </p>
           <div className="flex flex-wrap gap-3 justify-center md:justify-start">
             <Link href="/contact" className="btn-primary">
@@ -627,7 +627,7 @@ function Tools() {
 ═══════════════════════════════════════════ */
 function KnowledgeBase() {
   const [filter, setFilter] = useState('All')
-  const cats = ['All', 'Palo Alto', 'Check Point', 'Fortinet', 'Architecture']
+  const cats = ['All', 'Palo Alto', 'Fortinet', 'Architecture']
   const filtered = filter === 'All' ? kbArticles.slice(0, 6) : kbArticles.filter((a) => a.category === filter).slice(0, 6)
 
   return (
