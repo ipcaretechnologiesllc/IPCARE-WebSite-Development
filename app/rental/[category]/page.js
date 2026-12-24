@@ -4,6 +4,7 @@ import * as Icons from 'lucide-react'
 import Header from '@/components/site/Header'
 import Footer from '@/components/site/Footer'
 import ProductCard from '@/components/rental/ProductCard'
+import SecurityAddOnsCard from '@/components/rental/SecurityAddOnsCard'
 import QuickEnquiry from '@/components/site/QuickEnquiry'
 import { getCategory, getAllCategorySlugs, getCrossListedProducts, UNBRANDED } from '@/lib/rental-data'
 import { RENTAL_REGION } from '@/lib/seo-region'
@@ -55,9 +56,11 @@ export default async function CategoryPage(props) {
   const listed = groups ? groups.flatMap((g) => g.items) : all
   const productGrid = (items) => (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-      {items.map(({ product, categorySlug }) => (
-        <ProductCard key={`${categorySlug}/${product.slug}`} product={product} categorySlug={categorySlug}/>
-      ))}
+      {items.map(({ product, categorySlug }) => {
+        // The security add-ons get a highlighted card across the whole row.
+        const Card = product.slug === 'event-security-add-ons' ? SecurityAddOnsCard : ProductCard
+        return <Card key={`${categorySlug}/${product.slug}`} product={product} categorySlug={categorySlug}/>
+      })}
     </div>
   )
   const breadcrumbSchema = {
