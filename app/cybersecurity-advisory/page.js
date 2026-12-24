@@ -2,6 +2,7 @@ import Header from '@/components/site/Header'
 import Footer from '@/components/site/Footer'
 import AdvisoryClient from './AdvisoryClient'
 import AdvisoryFaq, { ADVISORY_FAQS } from './AdvisoryFaq'
+import { AdvisoryChooser } from '@/components/site/CyberChooser'
 import { uaeFocus } from '@/lib/seo-region'
 import { serviceCountries } from '@/lib/schema'
 
@@ -89,7 +90,7 @@ export default function CybersecurityAdvisoryPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(advisorySchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <Header />
-      <AdvisoryClient />
+      <AdvisoryClient afterHero={<AdvisoryChooser />} />
       <AdvisoryFaq />
       <Footer />
     </>

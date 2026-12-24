@@ -10,6 +10,9 @@ const MUTED = '#A0AEBF'
 const services = [
   { label: 'Managed IT Services', href: '/services/managed-it' },
   { label: 'Cybersecurity', href: '/services/cybersecurity' },
+  // The header menu panels are not in the crawled HTML, so this is the advisory hub's only
+  // site-wide link.
+  { label: 'Cybersecurity Advisory', href: '/cybersecurity-advisory' },
   { label: 'ELV & Physical Security', href: '/services/elv' },
   { label: 'Cloud Services', href: '/services/cloud' },
   { label: 'Event IT Infrastructure', href: '/event-it' },

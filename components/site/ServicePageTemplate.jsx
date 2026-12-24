@@ -147,7 +147,8 @@ function renderH1(h1, accent) {
 /* ═══════════════════════════════════════════════════════════════════════════
    MAIN COMPONENT
 ══════════════════════════════════════════════════════════════════════════ */
-export default function ServicePageTemplate({ data, related, breadcrumb, spokeGrid }) {
+// afterHero: optional server-rendered node placed between the hero and the overview.
+export default function ServicePageTemplate({ data, related, breadcrumb, spokeGrid, afterHero }) {
   useReveal()
   const pathname = usePathname()
 
@@ -397,6 +398,8 @@ export default function ServicePageTemplate({ data, related, breadcrumb, spokeGr
           </div>
         </div>
       </section>
+
+      {afterHero}
 
       {/* ──────────────────────────────────────────────────────────────────
           2. OVERVIEW, white, navy headings, slate body text

@@ -934,11 +934,12 @@ function BottomCTA() {
 /* ═══════════════════════════════════════════
    ROOT EXPORT
 ═══════════════════════════════════════════ */
-export default function AdvisoryClient() {
+export default function AdvisoryClient({ afterHero }) {
   useReveal()
   return (
     <main id="main-content">
       <Hero />
+      {afterHero}
       <Platforms />
       <ServicesGrid />
       <TrackRecord />

@@ -37,33 +37,10 @@ export const ADVISORY_FAQS = [
   },
 ]
 
-const SERVICE_LINKS = [
-  { href: '/services/cybersecurity/dubai', label: 'Cybersecurity services in Dubai', note: 'Managed security, monitoring and compliance' },
-  { href: '/services/cybersecurity/abu-dhabi', label: 'Cybersecurity services in Abu Dhabi', note: 'Managed security, monitoring and compliance' },
-  { href: '/services/cybersecurity', label: 'All cybersecurity services', note: 'The full managed security portfolio' },
-]
-
 export default function AdvisoryFaq() {
   return (
     <section className="px-6 py-14 md:py-16" style={{ background: '#FFFFFF' }} aria-labelledby="advisory-faq">
       <div className="max-w-[900px] mx-auto">
-        <div className="mb-12 p-6 md:p-7 rounded-2xl" style={{ background: '#F4F6FA', border: '1px solid #E1E8F0', borderLeft: '4px solid #E87722' }}>
-          <h2 id="looking-for-cyber-security-services-in-dubai-or-abu-dhabi" className="font-bold mb-2" style={{ color: '#0B1A46', fontSize: '1.4rem', lineHeight: 1.3 }}>
-            Looking for cyber security services in Dubai or Abu Dhabi?
-          </h2>
-          <p className="mb-5 leading-relaxed" style={{ color: '#374151' }}>
-            This section is our advisory practice: architecture, roadmap and migration. For managed security services, 24/7 monitoring and compliance, go to our cybersecurity services pages.
-          </p>
-          <div className="grid gap-3 md:grid-cols-3">
-            {SERVICE_LINKS.map((l) => (
-              <Link key={l.href} href={l.href} className="block p-4 rounded-xl bg-white hover:shadow-md transition" style={{ border: '1px solid #E1E8F0' }}>
-                <div className="font-semibold" style={{ color: '#0B1A46' }}>{l.label}</div>
-                <div className="text-sm mt-1" style={{ color: '#6B7280' }}>{l.note}</div>
-              </Link>
-            ))}
-          </div>
-        </div>
-
         <h2 id="advisory-faq" className="font-bold mb-6" style={{ color: '#0B1A46', fontSize: '1.7rem', lineHeight: 1.25 }}>
           Cybersecurity advisory: frequently asked questions
         </h2>

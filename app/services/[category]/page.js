@@ -4,6 +4,7 @@ import * as Icons from 'lucide-react'
 import Header from '@/components/site/Header'
 import Footer from '@/components/site/Footer'
 import ServicePageTemplate from '@/components/site/ServicePageTemplate'
+import { ServicesChooser } from '@/components/site/CyberChooser'
 import { serviceCategories, getAllCategorySlugs, getCategory, getRelatedServices } from '@/lib/services-data'
 import { getCaseStudiesForCategory, toCaseStudyCard } from '@/lib/case-studies-data'
 import { ORG_REF, serviceCountries } from '@/lib/schema'
@@ -106,6 +107,7 @@ export default async function CategoryPage(props) {
           data={caseStudies.length ? { ...cat, caseStudies } : cat}
           related={related}
           breadcrumb={[{ label: cat.name }]}
+          afterHero={params.category === 'cybersecurity' ? <ServicesChooser /> : null}
           spokeGrid={(spokeEntries.length > 0 || locationEntries.length > 0) ? (
             <>
             {spokeEntries.length > 0 && (

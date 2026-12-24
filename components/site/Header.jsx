@@ -50,6 +50,7 @@ const navLabels = {
     'backup-recovery': 'Data Backup & Recovery',
   },
   'cybersecurity': {
+    'firewall': 'Firewall Services',
     'security-assessment': 'Security Assessment',
     'incident-response': 'Incident Response',
     'compliance': 'Compliance Solutions',
@@ -57,6 +58,9 @@ const navLabels = {
     'pam': 'Privileged Access Management',
     'email-security': 'Email Security & DLP',
     'microsoft-entra-id': 'Microsoft Entra ID',
+    'nesa-compliance': 'NESA Compliance',
+    'dubai': 'Dubai',
+    'abu-dhabi': 'Abu Dhabi',
   },
   'email-solutions': {
     'google-workspace': 'Google Workspace',
@@ -64,6 +68,13 @@ const navLabels = {
     'hybrid': 'Hybrid Cloud Mail',
   },
 }
+
+// Cybersecurity sub-pages shown in the Cybersecurity menu, in order. Listed by hand so the
+// services customers ask for most come first, and so Toronto (noindexed on .ae) stays out.
+const CYBER_SERVICE_SLUGS = [
+  'firewall', 'endpoint-protection', 'email-security', 'microsoft-entra-id', 'pam', 'incident-response',
+  'security-assessment', 'compliance', 'nesa-compliance', 'dubai', 'abu-dhabi',
+]
 
 const SOCIAL = SOCIAL_LINKS
 
@@ -75,7 +86,7 @@ const NAV_GRADIENTS = {
   '/services':               { gradient: 'radial-gradient(circle, rgba(26,62,158,0.20) 0%, rgba(21,47,127,0.08) 50%, rgba(15,36,95,0) 100%)',          accentColor: '#1A3E9E' },
   '/portfolio':              { gradient: 'radial-gradient(circle, rgba(232,119,34,0.22) 0%, rgba(208,96,16,0.09) 50%, rgba(180,75,10,0) 100%)',        accentColor: '#E87722' },
   '/services/digital-solutions': { gradient: 'radial-gradient(circle, rgba(46,100,216,0.20) 0%, rgba(30,58,138,0.08) 50%, rgba(15,29,69,0) 100%)',   accentColor: '#2E64D8' },
-  '/cybersecurity-advisory': { gradient: 'radial-gradient(circle, rgba(46,100,216,0.20) 0%, rgba(30,58,138,0.08) 50%, rgba(15,29,69,0) 100%)',        accentColor: '#2E64D8' },
+  '/services/cybersecurity': { gradient: 'radial-gradient(circle, rgba(46,100,216,0.20) 0%, rgba(30,58,138,0.08) 50%, rgba(15,29,69,0) 100%)',        accentColor: '#2E64D8' },
   '/event-it':               { gradient: 'radial-gradient(circle, rgba(232,119,34,0.22) 0%, rgba(208,96,16,0.09) 50%, rgba(180,75,10,0) 100%)',        accentColor: '#E87722' },
   '/rental':                 { gradient: 'radial-gradient(circle, rgba(21,47,127,0.22) 0%, rgba(15,36,95,0.09) 50%, rgba(8,20,52,0) 100%)',            accentColor: '#152F7F' },
   '/contact':                { gradient: 'radial-gradient(circle, rgba(46,100,216,0.20) 0%, rgba(30,58,138,0.08) 50%, rgba(15,29,69,0) 100%)',         accentColor: '#2E64D8' },
@@ -101,15 +112,19 @@ export default function Header() {
   // Derived from the imported nav data so new clusters get the right highlight automatically.
   const digitalSolutionsSlugs = Object.keys(digitalSolutionsCategories)
 
-  // 'Services' is active on /services/* only when the cluster is NOT a digital-solutions cluster.
+  // 'Services' is active on /services/* except the clusters that have their own top-level item:
+  // digital solutions and cybersecurity.
   const isServicesActive = () => {
     if (!pathname) return false
     if (pathname === '/services') return true
     if (pathname === '/services/digital-solutions') return false
     if (!pathname.startsWith('/services/')) return false
     const clusterSlug = pathname.split('/')[2]
-    return !digitalSolutionsSlugs.includes(clusterSlug)
+    return clusterSlug !== 'cybersecurity' && !digitalSolutionsSlugs.includes(clusterSlug)
   }
+
+  // 'Cybersecurity' covers both hubs: the services cluster and the advisory section.
+  const isCyberActive = () => isActive('/services/cybersecurity') || isActive('/cybersecurity-advisory')
 
   // 'Digital Solutions' is active when on /services/digital-solutions or any digital-solutions cluster page/subpage.
   const isDigitalSolutionsActive = () => {
@@ -159,7 +174,7 @@ export default function Header() {
     { label: 'About',             href: '/about' },
     { label: 'Services',          href: '/services',               mega: true },
     { label: 'Digital Solutions', href: '/services/digital-solutions', digital: true },
-    { label: 'Cyber Advisory',    href: '/cybersecurity-advisory',  cyber: true },
+    { label: 'Cybersecurity',     href: '/services/cybersecurity',  cyber: true },
     { label: 'Event IT',          href: '/event-it',               dropdown: true },
     { label: 'Rental Hub',        href: '/rental' },
     { label: 'Portfolio',         href: '/portfolio',              portfolio: true },
@@ -192,9 +207,38 @@ export default function Header() {
     { label: 'Event CCTV & Security',      href: '/event-it/event-cctv' },
   ]
 
+  const cyberColumns = [
+    {
+      title: 'Protect My Business',
+      note: 'Services: install, manage and respond',
+      href: '/services/cybersecurity',
+      Icon: Shield,
+      twoCols: true,
+      items: CYBER_SERVICE_SLUGS.map((slug) => ({ label: navLabels.cybersecurity[slug], href: `/services/cybersecurity/${slug}` })),
+    },
+    {
+      title: 'Plan and Design',
+      note: 'Advisory: strategy and architecture',
+      href: '/cybersecurity-advisory',
+      Icon: Network,
+      items: [
+        ...cyberServices.map((s) => ({ label: s.name, href: `/cybersecurity-advisory/${s.slug}` })),
+        { label: 'Knowledge Base', href: '/cybersecurity-advisory/knowledge-base' },
+        { label: 'Delivery Track Record', href: '/cybersecurity-advisory/track-record' },
+      ],
+    },
+  ]
+
   const cyberSubItems = [
-    ...cyberServices.map((s) => ({ label: s.name, href: `/cybersecurity-advisory/${s.slug}` })),
-    { label: 'Delivery Track Record', href: '/cybersecurity-advisory/track-record' },
+    { label: 'Firewall Services',      href: '/services/cybersecurity/firewall' },
+    { label: 'Endpoint Protection',    href: '/services/cybersecurity/endpoint-protection' },
+    { label: 'Incident Response',      href: '/services/cybersecurity/incident-response' },
+    { label: 'NESA Compliance',        href: '/services/cybersecurity/nesa-compliance' },
+    { label: 'Dubai',                  href: '/services/cybersecurity/dubai' },
+    { label: 'Abu Dhabi',              href: '/services/cybersecurity/abu-dhabi' },
+    { label: 'Cybersecurity Advisory', href: '/cybersecurity-advisory' },
+    { label: 'Zero Trust',             href: '/cybersecurity-advisory/zero-trust' },
+    { label: 'SASE',                   href: '/cybersecurity-advisory/sase' },
   ]
 
   const portfolioSubItems = [
@@ -271,7 +315,9 @@ export default function Header() {
                 ? isServicesActive()
                 : l.digital
                   ? isDigitalSolutionsActive()
-                  : isActive(l.href)
+                  : l.cyber
+                    ? isCyberActive()
+                    : isActive(l.href)
               const caret = (l.mega || l.dropdown || l.cyber || l.digital || l.portfolio)
                 ? <ChevronDown size={12} className="opacity-60 flex-shrink-0" />
                 : null
@@ -372,7 +418,8 @@ export default function Header() {
                           <div className="text-[#6B7280] text-[11.5px] mt-0.5">{cat.short}</div>
                         </div>
                       </Link>
-                      {cat.subpages && Object.keys(cat.subpages).length > 0 && (
+                      {/* Cybersecurity's sub-pages are listed in its own menu, so only its heading shows here. */}
+                      {slug !== 'cybersecurity' && cat.subpages && Object.keys(cat.subpages).length > 0 && (
                         <ul className="ml-7 space-y-1.5 border-l pl-3" style={{ borderColor: '#E5E7EB' }}>
                           {Object.entries(cat.subpages).map(([subSlug, sub]) => {
                             const displayLabel = navLabels[slug]?.[subSlug] || sub.h1
@@ -639,9 +686,10 @@ export default function Header() {
           </div>
         )}
 
-        {/* ── Cyber Advisory Dropdown ──────────────────────────────────────
-            Same architecture: absolute inside sticky nav, no panel-level
-            hover handlers, onClick={closeAll} on every Link.
+        {/* ── Cybersecurity Dropdown ───────────────────────────────────────
+            Two columns for the two hubs: services that protect a live network
+            (/services/cybersecurity) and advisory that plans the next one
+            (/cybersecurity-advisory). Same architecture as the panels above.
         ─────────────────────────────────────────────────────────────────── */}
         {cyberOpen && (
           <div
@@ -649,62 +697,57 @@ export default function Header() {
             style={{ top: '100%' }}
           >
             <div
-              className="w-full py-8 px-8"
+              className="w-full py-8 px-10"
               style={{
-                maxWidth:     '560px',
+                maxWidth:     '860px',
                 background:   '#ffffff',
                 borderLeft:   '1px solid #E5E7EB',
                 borderRight:  '1px solid #E5E7EB',
                 borderBottom: '1px solid #E5E7EB',
                 borderRadius: '0 0 14px 14px',
                 boxShadow:    '0 24px 60px -15px rgba(8,20,52,0.25)',
+                maxHeight:    'calc(100vh - 120px)',
+                overflowY:    'auto',
               }}
             >
-              {/* Overview — category header link */}
-              <Link
-                href="/cybersecurity-advisory"
-                onClick={closeAll}
-                className="flex gap-2.5 p-2.5 -ml-2.5 rounded-lg hover:bg-[#E87722]/8 transition-colors group mb-3"
-              >
-                <Shield className="text-[#E87722] mt-0.5 flex-shrink-0" size={18}/>
-                <div>
-                  <div className="text-[#0D2B55] text-[14px] font-semibold leading-tight group-hover:text-[#E87722] transition-colors">Cyber Advisory</div>
-                  <div className="text-[#6B7280] text-[11.5px] mt-0.5">Zero Trust, SASE &amp; cloud security, by practitioners</div>
-                </div>
-              </Link>
-
-              {/* 5 service links — 2-col grid */}
-              <div
-                className="grid grid-cols-2 gap-x-6 gap-y-1.5 ml-7 border-l pl-3"
-                style={{ borderColor: '#E5E7EB' }}
-              >
-                {cyberServices.map((s) => (
-                  <Link
-                    key={s.slug}
-                    href={`/cybersecurity-advisory/${s.slug}`}
-                    onClick={closeAll}
-                    className="text-[#4B5563] text-[12px] hover:text-[#E87722] transition-colors block py-0.5"
-                  >
-                    {s.name}
-                  </Link>
+              <div className="grid grid-cols-[3fr_2fr] gap-10">
+                {cyberColumns.map((col) => (
+                  <div key={col.href}>
+                    <Link
+                      href={col.href}
+                      onClick={closeAll}
+                      className="flex gap-2.5 p-2.5 -ml-2.5 rounded-lg hover:bg-[#E87722]/10 transition-colors group mb-2"
+                    >
+                      <col.Icon className="text-[#E87722] mt-0.5 flex-shrink-0" size={18}/>
+                      <div>
+                        <div className="text-[#0D2B55] text-[14px] font-semibold leading-tight group-hover:text-[#E87722] transition-colors">{col.title}</div>
+                        <div className="text-[#6B7280] text-[11.5px] mt-0.5">{col.note}</div>
+                      </div>
+                    </Link>
+                    <ul
+                      className={`grid ${col.twoCols ? 'grid-cols-2' : ''} gap-x-6 gap-y-1 ml-7 border-l pl-3`}
+                      style={{ borderColor: '#E5E7EB' }}
+                    >
+                      {col.items.map((item) => (
+                        <li key={item.href}>
+                          <Link href={item.href} onClick={closeAll} className="text-[#4B5563] text-[12px] hover:text-[#E87722] transition-colors block py-0.5">
+                            {item.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 ))}
               </div>
 
-              {/* Footer separator links */}
-              <div className="mt-6 pt-4 flex flex-wrap items-center gap-x-6 gap-y-2" style={{ borderTop: '1px solid #E5E7EB' }}>
+              <div className="mt-6 pt-4 flex items-center justify-between gap-4" style={{ borderTop: '1px solid #E5E7EB' }}>
+                <div className="text-[#6B7280] text-[12px]">Not sure which one you need? Tell us what you are trying to fix.</div>
                 <Link
-                  href="/cybersecurity-advisory/track-record"
+                  href="/contact"
                   onClick={closeAll}
-                  className="inline-flex items-center gap-1.5 text-[#E87722] font-semibold text-sm hover:gap-2 transition-all"
+                  className="inline-flex items-center gap-1.5 text-[#E87722] font-semibold text-sm hover:gap-2 transition-all whitespace-nowrap"
                 >
-                  Delivery Track Record <ArrowRight size={14}/>
-                </Link>
-                <Link
-                  href="/cybersecurity-advisory/knowledge-base"
-                  onClick={closeAll}
-                  className="inline-flex items-center gap-1.5 text-[#E87722] font-semibold text-sm hover:gap-2 transition-all"
-                >
-                  Browse Knowledge Base <ArrowRight size={14}/>
+                  Talk to an Engineer <ArrowRight size={14}/>
                 </Link>
               </div>
             </div>
