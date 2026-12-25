@@ -86,7 +86,7 @@ function Hero() {
           Trusted on FIFA Club World Cup, UFC UAE (2020-2026), NBA Abu Dhabi Games, EuroLeague
           Final Four 2025 (first outside Europe), FINA World Swimming, IIFA Awards, Coldplay,
           Saadiyat Nights and the UAE Official National Day events. From temporary WiFi for
-          60,000 fans to broadcast-grade data centres, deployed at speed.
+          50,000 fans to broadcast-grade data centres, deployed at speed.
         </p>
 
         <div className="mt-8 flex flex-wrap items-center justify-center md:justify-start gap-2.5">

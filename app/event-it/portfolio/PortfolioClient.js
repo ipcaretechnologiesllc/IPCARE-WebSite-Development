@@ -39,7 +39,7 @@ export default function EventPortfolioPage() {
     { id: 11, name: 'IIFA Awards (2022-2024)', slug: 'iifa-awards', location: 'Yas Island, Abu Dhabi', year: '2022, 2023, 2024', services: 'Arena WiFi, Broadcast LAN, Press centre', tech: 'HPE Aruba, Cisco', category: ['Concerts', 'WiFi Deployments'], img: '/events/iifa-awards.webp', imgPos: 'center 20%' },
     { id: 12, name: 'Eid Al Fitr Concert 2023', slug: 'eid-al-fitr-concert-2023', location: 'Al Ain, UAE', year: '2023', services: 'Indoor concert WiFi, Live stream uplink', tech: 'HPE Aruba, Cisco', category: ['Concerts', 'WiFi Deployments'], img: '/events/eid-al-fitr-concert-2023.webp' },
     { id: 13, name: 'Saadiyat Nights (2024, 2025)', slug: 'saadiyat-nights', location: 'Saadiyat Island, Abu Dhabi', year: '2024, 2025', services: 'Open-air WiFi, PtP microwave, CCTV', tech: 'HPE Aruba, Hikvision', category: ['Concerts', 'WiFi Deployments', 'CCTV & Security'], img: '/events/saadiyat-nights.webp', imgPos: 'center 65%' },
-    { id: 14, name: 'Coldplay World Tour', slug: 'coldplay-world-tour', location: 'Zayed Sports City, Abu Dhabi', year: '2024', services: 'Outdoor 60K-attendee WiFi, RFID backhaul', tech: 'HPE Aruba, Fluke', category: ['Concerts', 'WiFi Deployments'], img: '/events/coldplay-world-tour.webp', imgPos: 'center 50%' },
+    { id: 14, name: 'Coldplay World Tour', slug: 'coldplay-world-tour', location: 'Zayed Sports City, Abu Dhabi', year: '2025', services: 'Outdoor 50K-attendee WiFi, RFID backhaul', tech: 'HPE Aruba, Fluke', category: ['Concerts', 'WiFi Deployments'], img: '/events/coldplay-world-tour.webp', imgPos: 'center 50%' },
   ]
 
   const filteredEvents = activeFilter === 'All'

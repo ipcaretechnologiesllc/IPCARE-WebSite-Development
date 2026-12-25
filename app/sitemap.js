@@ -55,6 +55,8 @@ const EVENT_PAGE_DATES = {
   'fortipam-privileged-access-event-case-study': '2026-12-16',
   'fortindr-network-detection-event-case-study': '2026-12-16',
   'fortianalyzer-event-logging-case-study': '2026-12-16',
+  'coldplay-world-tour': '2026-12-25',  // year, nights and crowd size corrected
+  'saadiyat-nights': '2026-12-25',      // Coldplay order corrected
 }
 
 const HUB_DATES = {
