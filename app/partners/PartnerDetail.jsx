@@ -8,6 +8,9 @@ const DETAIL = [
     name: 'Palo Alto Networks',
     body: 'We design and deploy Prisma Access for secure remote and branch connectivity, and build XSIAM automation and SOAR playbooks for security operations teams. Firewalls from the PA series are also available on short-term rental for projects and events.',
     links: [
+      ['Palo Alto Networks services', '/services/cybersecurity/palo-alto-networks'],
+      ['Prisma Access and SD-WAN', '/services/cybersecurity/prisma-access'],
+      ['Cortex and SOC services', '/services/cybersecurity/cortex-soc'],
       ['Firewall services', '/services/cybersecurity/firewall'],
       ['Prisma Access HA design patterns', '/cybersecurity-advisory/knowledge-base/prisma-access-ha-design-patterns'],
       ['XSIAM automation playbooks', '/cybersecurity-advisory/knowledge-base/palo-alto-xsiam-automation-playbooks'],
@@ -26,6 +29,7 @@ const DETAIL = [
     name: 'Zscaler',
     body: 'We implement Zscaler Internet Access and Private Access as part of zero trust and SASE programmes, including vendor selection, migration from legacy VPN and policy design.',
     links: [
+      ['Zscaler implementation', '/services/cybersecurity/zscaler'],
       ['SASE advisory', '/cybersecurity-advisory/sase'],
       ['Zero trust advisory', '/cybersecurity-advisory/zero-trust'],
     ],

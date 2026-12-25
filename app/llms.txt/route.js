@@ -31,6 +31,11 @@ IP Care Technologies provides end-to-end IT services for organizations of all si
 - [IT Consulting](${BASE}/services/it-consulting): Technology strategy, IT assessment, digital transformation
 - [Cybersecurity Services](${BASE}/services/cybersecurity): Endpoint protection, email security, incident response, security assessments
 - [Firewall Services UAE](${BASE}/services/cybersecurity/firewall): Supply, installation, migration, rule clean-up and support for Fortinet FortiGate, Palo Alto Networks and Sophos firewalls
+- [Palo Alto Networks Services UAE](${BASE}/services/cybersecurity/palo-alto-networks): Firewall supply, setup and support, Panorama, Strata Cloud Manager and GlobalProtect remote access
+- [Prisma Access and SD-WAN UAE](${BASE}/services/cybersecurity/prisma-access): Design, installation and support for remote users, branches and private applications
+- [Firewall Migration and Health Check UAE](${BASE}/services/cybersecurity/firewall-migration-health-check): Rule review with a written report, clean-up and tested moves to Fortinet, Palo Alto Networks or Sophos
+- [Zscaler Implementation UAE](${BASE}/services/cybersecurity/zscaler): Zscaler Internet Access and Private Access setup, VPN replacement and support
+- [Cortex and SOC Services UAE](${BASE}/services/cybersecurity/cortex-soc): Cortex XDR, XSIAM and Cortex Cloud setup, alert tuning and response steps
 - [Cybersecurity Advisory](${BASE}/cybersecurity-advisory): NESA compliance, Zero Trust advisory, privileged access management
 - [Canada Cybersecurity Delivery Track Record](${BASE}/cybersecurity-advisory/track-record): Anonymized Palo Alto, Prisma Access/SASE, Panorama-to-Strata Cloud Manager, Prisma AIRS and IT/OT segmentation engagements for enterprise and government clients in Canada
 - [Cybersecurity Knowledge Base](${BASE}/cybersecurity-advisory/knowledge-base): Vendor-current engineering guides on Palo Alto, Fortinet, Zero Trust, SASE and security automation

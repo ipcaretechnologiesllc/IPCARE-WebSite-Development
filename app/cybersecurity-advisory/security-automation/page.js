@@ -31,7 +31,7 @@ const pageData = {
   heroFullBleed: true,
   overview: [
     'Security teams are drowning in alerts. The average SOC receives 10,000+ alerts per day with only 5-10% being actionable. Manual triage, investigation and response create fatigue, delays and missed threats.',
-    'IP Care implements Security Orchestration, Automation and Response (SOAR) platforms to automate repetitive security tasks. We specialize in Palo Alto Cortex XSOAR and XSIAM. The industry-leading platforms for alert triage, incident investigation, threat hunting and automated response.',
+    'IP Care implements Security Orchestration, Automation and Response (SOAR) platforms to automate repetitive security tasks. We specialize in Palo Alto Cortex XSOAR and XSIAM. The industry-leading platforms for alert triage, incident investigation, threat hunting and automated response. To set up the platform itself, see our [Cortex XDR, XSIAM and SOC services](/services/cybersecurity/cortex-soc).',
     'Our SOAR engagements cover playbook development, integration with existing security tools, custom automation and managed SOC operations, delivering 70%+ reduction in mean-time-to-respond (MTTR) and freeing analysts to focus on high-value threat hunting.',
   ],
   features: [

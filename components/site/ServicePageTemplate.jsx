@@ -116,16 +116,20 @@ function FeatureCard({ icon, title, desc, delay = 0, href }) {
 /* Wraps the first occurrence of `accent` within `h1` in an orange span;
    falls back to plain text when accent is absent or not a substring. */
 // Turns "[label](/path)" inside data-file text into internal links, so authority
-// copy can link related pages in context. Plain text passes through unchanged.
+// copy can link related pages in context. "[label](https://...)" becomes an outside
+// link in a new tab (vendor sources, tools). Plain text passes through unchanged.
 function renderInline(text) {
   if (typeof text !== 'string' || !text.includes('](')) return text
   const out = []
-  const re = /\[([^\]]+)\]\((\/[^)\s]*)\)/g
+  const re = /\[([^\]]+)\]\((\/[^)\s]*|https:\/\/[^)\s]+)\)/g
   let last = 0
   let m
   while ((m = re.exec(text))) {
     if (m.index > last) out.push(text.slice(last, m.index))
-    out.push(<Link key={m.index} href={m[2]} className="font-semibold text-[#B25409] underline underline-offset-2 hover:text-[#E87722]">{m[1]}</Link>)
+    const cls = 'font-semibold text-[#B25409] underline underline-offset-2 hover:text-[#E87722]'
+    out.push(m[2].startsWith('/')
+      ? <Link key={m.index} href={m[2]} className={cls}>{m[1]}</Link>
+      : <a key={m.index} href={m[2]} target="_blank" rel="noopener noreferrer" className={cls}>{m[1]}</a>)
     last = m.index + m[0].length
   }
   if (last < text.length) out.push(text.slice(last))
@@ -172,8 +176,10 @@ export default function ServicePageTemplate({ data, related, breadcrumb, spokeGr
     ctaButton,      // Hero CTA button label; default 'Get a Free Quote'
     region,         // 'canada' | undefined — drives region-specific credentials, phone and CTA copy
     menuGroup,      // 'digital-solutions' | undefined — switches credentials band to capability tiles
-    caseStudies,    // [{ href, tag, title, summary }] — narrative proof for this service,
+    caseStudies,    // [{ href, tag, title, summary, linkLabel? }] — narrative proof for this service,
                     // sourced from lib/case-studies-data.js. Omit for no section.
+    heroIsDrawing,  // true when heroImage is an illustration: fades it behind the text below 1280px
+    caseStudiesHeading, // Proof section H2; default 'Case Studies'
     eventTimeline,  // { eyebrow, heading, intro, groups: [{ year, items: [{ name, date, venue, latest }] }] }
                     // — year-grouped delivery record for recurring event series (e.g. UFC UAE).
     photoGallery,   // { eyebrow, heading, intro, layout?: 'single' (one uncropped 1200x630 image), photos: [{ src, alt, caption, pos }] }
@@ -304,6 +310,16 @@ export default function ServicePageTemplate({ data, related, breadcrumb, spokeGr
               background: 'linear-gradient(90deg, rgba(30,58,138,0.92) 0%, rgba(30,58,138,0.85) 30%, rgba(30,58,138,0.65) 65%, rgba(30,58,138,0.35) 100%)',
               zIndex: 1,
             }}
+            aria-hidden="true"
+          />
+        )}
+
+        {/* Illustrations have hard lines that clash with the text once the column
+            overlaps them, so below xl they fade to a faint texture. */}
+        {heroImage && heroIsDrawing && (
+          <div
+            className="xl:hidden absolute inset-0 pointer-events-none"
+            style={{ background: 'rgba(30,58,138,0.72)', zIndex: 1 }}
             aria-hidden="true"
           />
         )}
@@ -859,7 +875,7 @@ export default function ServicePageTemplate({ data, related, breadcrumb, spokeGr
           <div className="max-w-[1100px] mx-auto">
             <div className="text-center mb-12 reveal">
               <Eyebrow>Proof</Eyebrow>
-              <SectionHeading>Case Studies</SectionHeading>
+              <SectionHeading>{caseStudiesHeading || 'Case Studies'}</SectionHeading>
             </div>
             <div className={`grid gap-6 ${caseStudies.length === 1 ? 'max-w-[760px] mx-auto' : 'md:grid-cols-2'}`}>
               {caseStudies.map((cs, i) => (
@@ -878,7 +894,7 @@ export default function ServicePageTemplate({ data, related, breadcrumb, spokeGr
                   <h3 className="service-card__title text-base mb-2">{cs.title}</h3>
                   <p className="service-card__desc text-sm mb-5 leading-relaxed">{cs.summary}</p>
                   <span className="service-card__cta inline-flex items-center gap-1.5 text-sm font-semibold px-4 py-2">
-                    Read the case study <Icons.ArrowRight size={13} />
+                    {cs.linkLabel || 'Read the case study'} <Icons.ArrowRight size={13} />
                   </span>
                 </Link>
               ))}

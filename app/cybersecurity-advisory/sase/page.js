@@ -33,7 +33,7 @@ const pageData = {
   heroFullBleed: true,
   overview: [
     'SASE (Secure Access Service Edge) converges networking and security into a single cloud-delivered service. It eliminates the complexity of multiple appliances, VPNs and point solutions, delivering consistent security for users anywhere, on any device.',
-    'IP Care designs and deploys SASE architectures with Palo Alto Prisma Access, Netskope and Zscaler. We integrate SD-WAN for intelligent routing, Zero Trust access control, cloud firewall, DLP and advanced threat prevention. All delivered from the cloud edge.',
+    'IP Care designs and deploys SASE architectures with Palo Alto [Prisma Access](/services/cybersecurity/prisma-access), Netskope and [Zscaler](/services/cybersecurity/zscaler). We integrate SD-WAN for intelligent routing, Zero Trust access control, cloud firewall, DLP and advanced threat prevention. All delivered from the cloud edge.',
     'Our SASE transformations cover assessment, architecture, pilot deployment, migration planning and managed operations, typically delivered over 4-12 months.',
   ],
   features: [

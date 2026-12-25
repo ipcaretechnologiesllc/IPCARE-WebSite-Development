@@ -51,6 +51,11 @@ const navLabels = {
   },
   'cybersecurity': {
     'firewall': 'Firewall Services',
+    'palo-alto-networks': 'Palo Alto Networks',
+    'prisma-access': 'Prisma Access & SD-WAN',
+    'zscaler': 'Zscaler (ZIA & ZPA)',
+    'cortex-soc': 'Cortex & SOC Services',
+    'firewall-migration-health-check': 'Firewall Migration & Health Check',
     'security-assessment': 'Security Assessment',
     'incident-response': 'Incident Response',
     'compliance': 'Compliance Solutions',
@@ -74,6 +79,12 @@ const navLabels = {
 const CYBER_SERVICE_SLUGS = [
   'firewall', 'endpoint-protection', 'email-security', 'microsoft-entra-id', 'pam', 'incident-response',
   'security-assessment', 'compliance', 'nesa-compliance', 'dubai', 'abu-dhabi',
+]
+
+// Product-specific cybersecurity pages. They have no hub page of their own, so the menu
+// column's heading is plain text.
+const CYBER_PLATFORM_SLUGS = [
+  'palo-alto-networks', 'prisma-access', 'zscaler', 'cortex-soc', 'firewall-migration-health-check',
 ]
 
 const SOCIAL = SOCIAL_LINKS
@@ -217,6 +228,12 @@ export default function Header() {
       items: CYBER_SERVICE_SLUGS.map((slug) => ({ label: navLabels.cybersecurity[slug], href: `/services/cybersecurity/${slug}` })),
     },
     {
+      title: 'Security Platforms',
+      note: 'Products we install and support',
+      Icon: Layers,
+      items: CYBER_PLATFORM_SLUGS.map((slug) => ({ label: navLabels.cybersecurity[slug], href: `/services/cybersecurity/${slug}` })),
+    },
+    {
       title: 'Plan and Design',
       note: 'Advisory: strategy and architecture',
       href: '/cybersecurity-advisory',
@@ -231,6 +248,8 @@ export default function Header() {
 
   const cyberSubItems = [
     { label: 'Firewall Services',      href: '/services/cybersecurity/firewall' },
+    { label: 'Palo Alto Networks',     href: '/services/cybersecurity/palo-alto-networks' },
+    { label: 'Firewall Migration',     href: '/services/cybersecurity/firewall-migration-health-check' },
     { label: 'Endpoint Protection',    href: '/services/cybersecurity/endpoint-protection' },
     { label: 'Incident Response',      href: '/services/cybersecurity/incident-response' },
     { label: 'NESA Compliance',        href: '/services/cybersecurity/nesa-compliance' },
@@ -687,9 +706,10 @@ export default function Header() {
         )}
 
         {/* ── Cybersecurity Dropdown ───────────────────────────────────────
-            Two columns for the two hubs: services that protect a live network
+            One column per hub: services that protect a live network
             (/services/cybersecurity) and advisory that plans the next one
-            (/cybersecurity-advisory). Same architecture as the panels above.
+            (/cybersecurity-advisory), with the product pages between them.
+            Same architecture as the panels above.
         ─────────────────────────────────────────────────────────────────── */}
         {cyberOpen && (
           <div
@@ -699,7 +719,7 @@ export default function Header() {
             <div
               className="w-full py-8 px-10"
               style={{
-                maxWidth:     '860px',
+                maxWidth:     '1100px',
                 background:   '#ffffff',
                 borderLeft:   '1px solid #E5E7EB',
                 borderRight:  '1px solid #E5E7EB',
@@ -710,20 +730,30 @@ export default function Header() {
                 overflowY:    'auto',
               }}
             >
-              <div className="grid grid-cols-[3fr_2fr] gap-10">
+              <div className="grid grid-cols-[1.7fr_1.15fr_1fr] gap-8">
                 {cyberColumns.map((col) => (
-                  <div key={col.href}>
-                    <Link
-                      href={col.href}
-                      onClick={closeAll}
-                      className="flex gap-2.5 p-2.5 -ml-2.5 rounded-lg hover:bg-[#E87722]/10 transition-colors group mb-2"
-                    >
-                      <col.Icon className="text-[#E87722] mt-0.5 flex-shrink-0" size={18}/>
-                      <div>
-                        <div className="text-[#0D2B55] text-[14px] font-semibold leading-tight group-hover:text-[#E87722] transition-colors">{col.title}</div>
-                        <div className="text-[#6B7280] text-[11.5px] mt-0.5">{col.note}</div>
+                  <div key={col.title}>
+                    {col.href ? (
+                      <Link
+                        href={col.href}
+                        onClick={closeAll}
+                        className="flex gap-2.5 p-2.5 -ml-2.5 rounded-lg hover:bg-[#E87722]/10 transition-colors group mb-2"
+                      >
+                        <col.Icon className="text-[#E87722] mt-0.5 flex-shrink-0" size={18}/>
+                        <div>
+                          <div className="text-[#0D2B55] text-[14px] font-semibold leading-tight group-hover:text-[#E87722] transition-colors">{col.title}</div>
+                          <div className="text-[#6B7280] text-[11.5px] mt-0.5">{col.note}</div>
+                        </div>
+                      </Link>
+                    ) : (
+                      <div className="flex gap-2.5 p-2.5 -ml-2.5 mb-2">
+                        <col.Icon className="text-[#E87722] mt-0.5 flex-shrink-0" size={18}/>
+                        <div>
+                          <div className="text-[#0D2B55] text-[14px] font-semibold leading-tight">{col.title}</div>
+                          <div className="text-[#6B7280] text-[11.5px] mt-0.5">{col.note}</div>
+                        </div>
                       </div>
-                    </Link>
+                    )}
                     <ul
                       className={`grid ${col.twoCols ? 'grid-cols-2' : ''} gap-x-6 gap-y-1 ml-7 border-l pl-3`}
                       style={{ borderColor: '#E5E7EB' }}

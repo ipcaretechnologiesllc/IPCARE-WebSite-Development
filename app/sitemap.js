@@ -71,7 +71,7 @@ const HUB_DATES = {
   '/cybersecurity-advisory/knowledge-base':'2026-12-24',  // Harmony SASE guide retired
   '/blog':                                 '2026-10-08',
   '/industries':                           '2026-09-23',  // description rewritten
-  '/partners':                             '2026-12-24',  // Check Point removed, firewall links added
+  '/partners':                             '2026-12-25',  // links to the platform pages added
   '/careers':                              '2026-09-23',
   '/contact':                              '2026-09-25',
   '/terms':                                '2026-04-21',
@@ -81,11 +81,11 @@ const HUB_DATES = {
 
 // Advisory sub-page static dates (service pages, not time-sensitive articles)
 const ADVISORY_SUB_DATES = {
-  'cloud-security':       '2026-09-29',  // related-service links fixed
-  'zero-trust':           '2026-09-29',
+  'cloud-security':       '2026-12-25',  // link to the Cortex page
+  'zero-trust':           '2026-12-25',  // link to the Zscaler page
   'executive-advisory':   '2026-09-29',
-  'security-automation':  '2026-09-29',
-  'sase':                 '2026-12-24',  // Check Point Harmony SASE removed
+  'security-automation':  '2026-12-25',  // link to the Cortex page
+  'sase':                 '2026-12-25',  // links to the Prisma Access and Zscaler pages
   'track-record':         '2026-09-29',  // description rewritten
 }
 
@@ -107,18 +107,23 @@ const SERVICE_DATES = {
   'cloud/backup-recovery':                                   '2026-06-26',
   'cloud/microsoft-365':                                     '2026-09-09',
   'cloud/migration':                                         '2026-06-26',
-  'cybersecurity':                                           '2026-12-24',
+  'cybersecurity':                                           '2026-12-25',
   'cybersecurity/abu-dhabi':                                 '2026-12-24',
   'cybersecurity/compliance':                                '2026-06-26',
+  'cybersecurity/cortex-soc':                                '2026-12-25',
   'cybersecurity/dubai':                                     '2026-12-24',
   'cybersecurity/email-security':                            '2026-09-09',
   'cybersecurity/endpoint-protection':                       '2026-09-29',
-  'cybersecurity/firewall':                                  '2026-12-24',
+  'cybersecurity/firewall':                                  '2026-12-25',
+  'cybersecurity/firewall-migration-health-check':           '2026-12-25',
   'cybersecurity/incident-response':                         '2026-09-29',
   'cybersecurity/microsoft-entra-id':                        '2026-06-26',
   'cybersecurity/nesa-compliance':                           '2026-09-29',
+  'cybersecurity/palo-alto-networks':                        '2026-12-25',
   'cybersecurity/pam':                                       '2026-06-26',
+  'cybersecurity/prisma-access':                             '2026-12-25',
   'cybersecurity/security-assessment':                       '2026-06-26',
+  'cybersecurity/zscaler':                                   '2026-12-25',
   'digital-marketing':                                       '2026-07-01',
   'digital-marketing/email-marketing':                       '2026-11-25',
   'digital-marketing/sem-ppc':                               '2026-07-01',

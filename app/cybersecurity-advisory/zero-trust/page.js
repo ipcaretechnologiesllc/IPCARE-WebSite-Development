@@ -35,7 +35,7 @@ const pageData = {
   overview: [
     'Zero Trust is not a product, it is an architecture philosophy: assume breach, verify explicitly, enforce least-privilege access, and segment your network down to the workload level.',
     'IP Care, powered by The Cyber Adviser, designs and delivers complete Zero Trust architectures aligned to NIST 800-207, Forrester ZTX frameworks and UAE NESA requirements. We cover identity, devices, applications, data and infrastructure with unified policy enforcement.',
-    'Our Zero Trust engagements span strategy, architecture, implementation and operations, typically delivered over 6-18 months depending on your starting point and maturity goals.',
+    'Our Zero Trust engagements span strategy, architecture, implementation and operations, typically delivered over 6-18 months depending on your starting point and maturity goals. If you have already chosen a product to replace your VPN, see our [Zscaler implementation](/services/cybersecurity/zscaler) service.',
   ],
   features: [
     { icon: 'UserCheck', title: 'Identity-Driven Access', desc: 'Every access decision starts with verifying the user identity through MFA, risk scoring and continuous authentication.' },

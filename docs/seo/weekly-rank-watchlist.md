@@ -79,6 +79,28 @@ window here is 2026-09-22 to 2026-12-21. First comparison: 2027-01-14 (three wee
 - Enquiries matter more than position. Baseline since 2026-10-05: 3 phone or WhatsApp clicks from the
   `/services/cybersecurity` pages, none from the advisory pages.
 
+## Security platform pages (live 2026-12-25)
+
+Five new pages under `/services/cybersecurity/`, a third menu column, a "By platform" row on the
+cybersecurity hub, and links from the firewall page, four advisory pages, `/partners` and one blog post.
+Titles and H1s of existing pages did not change. Baseline is UAE, 2026-09-23 to 2026-12-22, as
+position (impressions). First comparison: three weeks after the live date.
+
+| Page | Baseline | Watch |
+|---|---|---|
+| `/services/cybersecurity/palo-alto-networks` | New. Palo Alto searches 30.9 (21) | Indexed |
+| `/services/cybersecurity/prisma-access` | New. "palo alto prisma access implementation dubai" 38 (9), "palo alto prisma access sase dubai" 9 (5) | These should move to this page, not disappear |
+| `/services/cybersecurity/firewall-migration-health-check` | New. "firewall security audit uae" 35 (1) | Indexed |
+| `/services/cybersecurity/zscaler` | New. No UAE impressions | Indexed |
+| `/services/cybersecurity/cortex-soc` | New. XDR 2 impressions, SOC and SIEM 5 | Indexed |
+
+- **Indexing is the first test.** If a page is still "Crawled - currently not indexed" six weeks after the
+  live date, fold it into its nearest page. Do not add more text.
+- This work added links to the two hubs and the firewall page before their 2027-01-14 check. Note that
+  beside the result. More Fortinet and FortiManager text for the firewall page waits until after it.
+- **Recheck the dated facts every quarter:** the Palo Alto end-of-life dates, the Cortex hosting regions,
+  the Prisma Access UAE notice and the Zscaler data centre list. Each page says "December 2026".
+
 ## Service pages and the advisory hub
 
 | Page | Queries to watch (baseline position) |

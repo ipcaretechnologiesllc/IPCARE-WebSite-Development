@@ -68,7 +68,9 @@ function TechPills({ tech }) {
 function ProjectCard({ project }) {
   const primary = capabilityMap[project.capabilities[0]]
   return (
-    <article className="service-card group flex h-full flex-col p-6">
+    // Service pages link to single projects by id. Featured projects already carry
+    // theirs on the larger card above, so they skip it here to keep ids unique.
+    <article id={project.featured ? undefined : project.id} className="service-card group flex h-full scroll-mt-24 flex-col p-6">
       <div className="mb-5 flex items-center justify-between gap-3">
         <div className="service-card__icon flex h-12 w-12 items-center justify-center text-[#E87722]">
           <CapabilityIcon id={project.capabilities[0]} />

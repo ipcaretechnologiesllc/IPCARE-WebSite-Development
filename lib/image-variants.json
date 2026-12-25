@@ -646,6 +646,22 @@
    960
   ]
  },
+ "/images/services/cortex-soc-services-uae.webp": {
+  "w": 1600,
+  "h": 893,
+  "v": [
+   480,
+   960
+  ]
+ },
+ "/images/services/cortex-soc-what-we-set-up.webp": {
+  "w": 1200,
+  "h": 900,
+  "v": [
+   480,
+   960
+  ]
+ },
  "/images/services/custom-software-development-uae-hero.webp": {
   "w": 1600,
   "h": 893,
@@ -889,6 +905,22 @@
  "/images/services/enterprise-application-development-uae-hero.webp": {
   "w": 1600,
   "h": 893,
+  "v": [
+   480,
+   960
+  ]
+ },
+ "/images/services/firewall-migration-health-check-uae.webp": {
+  "w": 1600,
+  "h": 893,
+  "v": [
+   480,
+   960
+  ]
+ },
+ "/images/services/firewall-migration-what-we-check.webp": {
+  "w": 1200,
+  "h": 900,
   "v": [
    480,
    960
@@ -1142,6 +1174,22 @@
    960
   ]
  },
+ "/images/services/palo-alto-networks-services-uae.webp": {
+  "w": 1600,
+  "h": 893,
+  "v": [
+   480,
+   960
+  ]
+ },
+ "/images/services/palo-alto-networks-what-we-cover.webp": {
+  "w": 1200,
+  "h": 900,
+  "v": [
+   480,
+   960
+  ]
+ },
  "/images/services/pam-uae.webp": {
   "w": 1600,
   "h": 893,
@@ -1153,6 +1201,22 @@
  "/images/services/pam-what-we-cover.webp": {
   "w": 1200,
   "h": 805,
+  "v": [
+   480,
+   960
+  ]
+ },
+ "/images/services/prisma-access-implementation-uae.webp": {
+  "w": 1600,
+  "h": 893,
+  "v": [
+   480,
+   960
+  ]
+ },
+ "/images/services/prisma-access-what-we-cover.webp": {
+  "w": 1200,
+  "h": 900,
   "v": [
    480,
    960
@@ -1329,6 +1393,22 @@
  "/images/services/website-care-maintenance-uae-hero.webp": {
   "w": 1600,
   "h": 893,
+  "v": [
+   480,
+   960
+  ]
+ },
+ "/images/services/zscaler-implementation-uae.webp": {
+  "w": 1600,
+  "h": 893,
+  "v": [
+   480,
+   960
+  ]
+ },
+ "/images/services/zscaler-what-we-set-up.webp": {
+  "w": 1200,
+  "h": 900,
   "v": [
    480,
    960

@@ -50,6 +50,14 @@ export function AdvisoryChooser() {
   )
 }
 
+const PLATFORM_LINKS = [
+  { href: '/services/cybersecurity/palo-alto-networks', label: 'Palo Alto Networks' },
+  { href: '/services/cybersecurity/prisma-access', label: 'Prisma Access and SD-WAN' },
+  { href: '/services/cybersecurity/zscaler', label: 'Zscaler' },
+  { href: '/services/cybersecurity/cortex-soc', label: 'Cortex XDR, XSIAM and SOC' },
+  { href: '/services/cybersecurity/firewall-migration-health-check', label: 'Firewall migration and health check' },
+]
+
 export function ServicesChooser() {
   return (
     <Panel
@@ -77,6 +85,17 @@ export function ServicesChooser() {
             <Link href="/cybersecurity-advisory" className="py-1 text-[#B25409] underline underline-offset-2 hover:text-[#0B1A46]">Cybersecurity advisory</Link>
             <Link href="/cybersecurity-advisory/zero-trust" className="py-1 text-[#B25409] underline underline-offset-2 hover:text-[#0B1A46]">Zero Trust</Link>
           </div>
+        </div>
+      </div>
+      <div className="mt-3 p-5 rounded-xl bg-white" style={card}>
+        <h3 className="font-semibold text-lg" style={{ color: '#0B1A46' }}>By platform</h3>
+        <p className="text-sm mt-1.5 leading-relaxed" style={{ color: '#374151' }}>
+          Already know the product? These pages cover setup, licences and support for each one.
+        </p>
+        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold">
+          {PLATFORM_LINKS.map((l) => (
+            <Link key={l.href} href={l.href} className="py-1 text-[#B25409] underline underline-offset-2 hover:text-[#0B1A46]">{l.label}</Link>
+          ))}
         </div>
       </div>
     </Panel>

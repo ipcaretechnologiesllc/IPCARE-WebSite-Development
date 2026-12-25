@@ -31,7 +31,7 @@ const pageData = {
   heroFullBleed: true,
   overview: [
     'Cloud security is fundamentally different from on-premise security. The shared responsibility model, ephemeral workloads, API-driven access and multi-cloud complexity demand a cloud-native security approach.',
-    'IP Care, powered by The Cyber Adviser, delivers cloud security advisory across AWS, Azure and Google Cloud. We cover secure landing zone design, cloud security posture management (CSPM), workload protection (CWPP), identity and access management (IAM) and compliance automation.',
+    'IP Care, powered by The Cyber Adviser, delivers cloud security advisory across AWS, Azure and Google Cloud. We cover secure landing zone design, cloud security posture management (CSPM), workload protection (CWPP), identity and access management (IAM) and compliance automation. For Palo Alto Cortex Cloud, the next version of Prisma Cloud, see our [Cortex services](/services/cybersecurity/cortex-soc).',
     'Our cloud security engagements span architecture, tool selection, implementation and managed security operations, aligned to CIS Benchmarks, NIST 800-53, UAE NESA and Canadian privacy regulations.',
   ],
   features: [
