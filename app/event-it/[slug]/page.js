@@ -4,6 +4,7 @@ import Footer from '@/components/site/Footer'
 import ServicePageTemplate from '@/components/site/ServicePageTemplate'
 import { getAllEventSubSlugs, getEventSubpage, eventServices, events } from '@/lib/event-it-data'
 import { ORG_REF, serviceCountries } from '@/lib/schema'
+import { eventCoverage } from '@/lib/event-it-schema'
 
 export const revalidate = 3600
 
@@ -113,20 +114,12 @@ export default async function EventSubPage(props) {
   }
 
   // Case-study sub-pages (those with a matching `events` portfolio entry) get an
-  // Article schema with `about: Event`, surfacing the delivery's dates, venue and
-  // organizer for AI/LLM citation, without claiming an upcoming-event rich result.
+  // Article schema carrying the event's name, year, venue and rights holder for AI/LLM
+  // citation. It is not an Event node on purpose: see eventCoverage().
   const BASE = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.ipcare.ae'
   const imgSrc = event?.img
     ? (event.img.startsWith('http') ? event.img : `${BASE}${event.img}`)
     : `${BASE}/opengraph-image.png`
-  // IP Care delivers event IT infrastructure for these events as a vendor, not as
-  // organizer - only attribute organizer/performer to the real rights holder
-  // (event.rightsHolder) when it's known, never to IP Care itself.
-  const rightsHolderField = event?.rightsHolder
-    ? event.rightsHolder.type === 'Organization'
-      ? { organizer: { '@type': 'Organization', name: event.rightsHolder.name } }
-      : { performer: { '@type': event.rightsHolder.type, name: event.rightsHolder.name } }
-    : {}
   const caseStudySchema = event ? {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -136,30 +129,11 @@ export default async function EventSubPage(props) {
     author: ORG_REF,
     publisher: ORG_REF,
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${BASE}/event-it/${params.slug}` },
-    // An anonymised (NDA) case study gets no Event node: it would publish a name and dates.
-    ...(event.anonymised ? {} : { about: {
-      '@type': 'Event',
-      name: event.name,
-      startDate: event.startDate,
-      endDate: event.endDate,
-      eventStatus: 'https://schema.org/EventScheduled',
-      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-      location: {
-        '@type': 'Place',
-        name: event.location,
-        address: {
-          '@type': 'PostalAddress',
-          addressLocality: event.location.split(',')[0].trim(),
-          addressCountry: 'AE',
-        },
-      },
-      image: imgSrc,
-      description: event.tech,
-      ...rightsHolderField,
-    } }),
+    // An anonymised (NDA) case study must not publish the event's name, year or venue.
+    ...(event.anonymised ? {} : eventCoverage(event)),
   } : sub.caseStudy ? {
     // Product case studies with no events-portfolio entry (lib/fortinet-case-studies.js):
-    // an Article with no Event node, since they are anonymised under the client NDA.
+    // an Article with no event details, since they are anonymised under the client NDA.
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: sub.h1,
